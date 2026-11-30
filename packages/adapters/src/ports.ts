@@ -8,7 +8,7 @@
 // EasySchematic, DXF, and Visio all consume this so the three adapters agree on
 // exactly which terminals a device exposes and how they are labeled/typed.
 
-import type { OdioDevice, Port, Signal } from "@opendeviceio/sdk";
+import { resolvePinout, type OdioDevice, type Port, type Signal } from "@opendeviceio/sdk";
 
 /** Port direction as used by the shared model (matches the ODIO port direction). */
 export type PortDirection = "input" | "output" | "bidirectional";
@@ -100,6 +100,14 @@ export interface ExpandedConnector {
   carries: string[];
   /** Channel count of the primary signal when > 1 (e.g. 8 GPIO circuits). */
   channels?: number;
+  /** Physical poles on a terminal-block connector, when known. */
+  poleCount?: number;
+  /**
+   * Pin map for this connector. Comes from an explicit `poles[]` (which wins)
+   * or from a resolved library pinout. Absent when neither is set — a bare
+   * `channels` count or `poleCount` is not a pin map.
+   */
+  poles?: { pole: number; function?: string; label?: string }[];
   /** Logical grouping label (port label / location group / id). */
   section: string;
   /**
@@ -120,6 +128,32 @@ export interface ExpandedConnector {
  * (lpcm/arc/earc riding a video connector) is folded into the note, not emitted
  * as a separate flow — matching the EasySchematic per-connector model.
  */
+/**
+ * Label for one instance of a count-expanded port.
+ * "ANALOG IN 1-12" with count=12 becomes "ANALOG IN 1"..."ANALOG IN 12",
+ * not "ANALOG IN 1-12 1". "COM2-3" with count=2 becomes "COM2", "COM3".
+ * Labels without a trailing numeric range keep the usual " {unit}" suffix.
+ */
+export function countedLabel(
+  portLabel: string | undefined,
+  portId: string,
+  unit: number,
+  count: number
+): string {
+  const base = (portLabel && portLabel.trim()) || portId;
+  if (count <= 1) return base;
+  const m = base.match(/^(.*?)(\d+)\s*[-–—]\s*(\d+)\s*$/);
+  if (m) {
+    const prefix = m[1];
+    const start = Number(m[2]);
+    const end = Number(m[3]);
+    if (Number.isFinite(start) && Number.isFinite(end) && end - start + 1 === count) {
+      return `${prefix}${start + unit - 1}`;
+    }
+  }
+  return `${base} ${unit}`;
+}
+
 export function expandPort(port: Port, usedIds: Set<string>): ExpandedConnector[] {
   const portId = port.id;
   const portLabel = port.label;
@@ -164,10 +198,21 @@ export function expandPort(port: Port, usedIds: Set<string>): ExpandedConnector[
   const direction: PortDirection =
     (port.direction as PortDirection) ?? primary?.direction ?? "bidirectional";
 
+  // poles[] is a full override. Otherwise a known pinout id expands to the
+  // template. Nothing is inferred from channels, poleCount, or transport.
+  const resolved = resolvePinout(port);
+  const poles = resolved && resolved.poles.length > 0 ? resolved.poles : undefined;
+  const poleCountRaw = port.poleCount;
+  const poleCount =
+    typeof poleCountRaw === "number" && poleCountRaw >= 1
+      ? poleCountRaw
+      : poles && poles.length > 0
+        ? poles.length
+        : undefined;
+
   const result: ExpandedConnector[] = [];
   for (let unit = 1; unit <= count; unit++) {
-    const unitSuffix = count > 1 ? ` ${unit}` : "";
-    const label = `${portLabel ?? portId}${unitSuffix}`;
+    const label = countedLabel(portLabel, portId, unit, count);
 
     const baseId = `${slug(portId)}${count > 1 ? `-${unit}` : ""}`;
     let id = baseId;
@@ -187,6 +232,8 @@ export function expandPort(port: Port, usedIds: Set<string>): ExpandedConnector[
       primaryTransport: primary?.transport,
       carries: carriedDistinct,
       channels,
+      poleCount,
+      poles,
       section: groupLabel,
       notes,
       primary
@@ -196,7 +243,7 @@ export function expandPort(port: Port, usedIds: Set<string>): ExpandedConnector[
 }
 
 /** A device view exposing just the ports the expander reads. */
-type PortsView = Pick<OdioDevice, "ports">;
+export type PortsView = Pick<OdioDevice, "ports">;
 
 /**
  * Expand all of a device's ports into the shared per-connector terminal model.
@@ -209,4 +256,49 @@ export function expandConnectors(device: PortsView): ExpandedConnector[] {
     out.push(...expandPort(port, usedIds));
   }
   return out;
+}
+
+/** Collapsed = one line per physical connector; expanded = one line per pin. */
+export type PinView = "collapsed" | "expanded";
+
+/**
+ * True when a terminal has a real pin map and can be shown per-pin.
+ * Only a resolved pin list of length >= 2 counts (`poles[]`, or a library
+ * pinout already resolved into `poles` by {@link expandPort}). A bare
+ * `channels` count or `poleCount` is not a pin map — those stay one line
+ * in both views.
+ */
+export function isExpandableConnector(t: ExpandedConnector): boolean {
+  return Boolean(t.poles && t.poles.length >= 2);
+}
+
+function pinLabel(parent: string, pin: { pole: number; function?: string; label?: string }): string {
+  const detail = (pin.label ?? pin.function ?? String(pin.pole)).trim();
+  const pretty = detail.toUpperCase();
+  if (!detail) return `${parent} ${pin.pole}`;
+  const already = parent.toLowerCase().includes(detail.toLowerCase());
+  return already ? parent : `${parent} ${pretty}`;
+}
+
+/**
+ * In collapsed view, return the terminal unchanged. In expanded view, split an
+ * expandable terminal into one entry per pin (e.g. "RS-232 TX").
+ */
+export function pinInstances(t: ExpandedConnector, pinView: PinView = "collapsed"): ExpandedConnector[] {
+  if (pinView !== "expanded" || !isExpandableConnector(t) || !t.poles || t.poles.length < 2) {
+    return [t];
+  }
+  return t.poles.map((p) => ({
+    ...t,
+    id: `${t.id}-${p.pole}`,
+    label: pinLabel(t.label, p),
+    channels: undefined,
+    poles: undefined,
+    poleCount: 1
+  }));
+}
+
+/** True when any terminal on the device can be expanded to per-pin rows. */
+export function deviceHasExpandablePins(device: PortsView): boolean {
+  return expandConnectors(device).some(isExpandableConnector);
 }
