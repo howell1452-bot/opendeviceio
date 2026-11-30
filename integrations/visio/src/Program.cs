@@ -2,7 +2,7 @@ using System;
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using Newtonsoft.Json;
-using Visio = Microsoft.Office.Interop.Visio;
+using VisioApi = Microsoft.Office.Interop.Visio;
 
 namespace OpenDeviceIO.Visio
 {
@@ -39,7 +39,7 @@ namespace OpenDeviceIO.Visio
             DocumentPrograms doc;
             try
             {
-                string url = $"{apiBase}/api/v1/devices/{Uri.EscapeUriString(id)}?format=draw";
+                string url = $"{apiBase}/api/v1/devices/{EscapeId(id)}?format=draw";
                 Console.WriteLine($"Fetching {url} ...");
                 string json = Http.GetStringAsync(url).GetAwaiter().GetResult();
                 doc = JsonConvert.DeserializeObject<DocumentPrograms>(json);
@@ -55,9 +55,9 @@ namespace OpenDeviceIO.Visio
                 return 1;
             }
 
-            Visio.Application app = GetOrStartVisio();
+            VisioApi.Application app = GetOrStartVisio();
             if (app == null) { Console.Error.WriteLine("Could not start/attach to Visio."); return 1; }
-            Visio.Page page = app.ActivePage ?? app.Documents.Add("").Pages[1];
+            VisioApi.Page page = app.ActivePage ?? app.Documents.Add("").Pages[1];
 
             const double blockGapMm = 40.0;
             double cursorMm = 0.0;
@@ -80,15 +80,15 @@ namespace OpenDeviceIO.Visio
             return 0;
         }
 
-        private static Visio.Application GetOrStartVisio()
+        private static VisioApi.Application GetOrStartVisio()
         {
-            try { return (Visio.Application)Marshal.GetActiveObject("Visio.Application"); }
+            try { return (VisioApi.Application)Marshal.GetActiveObject("Visio.Application"); }
             catch { /* none running */ }
-            try { return new Visio.Application { Visible = true }; }
+            try { return new VisioApi.Application { Visible = true }; }
             catch { return null; }
         }
 
-        private static void DrawProgramOnPage(Visio.Page page, DrawProgram program, double offsetXmm)
+        private static void DrawProgramOnPage(VisioApi.Page page, DrawProgram program, double offsetXmm)
         {
             foreach (DrawOp op in program.Ops)
             {
@@ -122,7 +122,7 @@ namespace OpenDeviceIO.Visio
         }
 
         // Place a text shape whose box is positioned so the text aligns to (xMm,yMm).
-        private static void DrawText(Visio.Page page, string text, double xMm, double yMm,
+        private static void DrawText(VisioApi.Page page, string text, double xMm, double yMm,
             double hMm, string align, string valign, double maxWidthMm)
         {
             double wMm = maxWidthMm > 0 ? maxWidthMm : Math.Max(20, text.Length * hMm * 0.6);
@@ -146,11 +146,15 @@ namespace OpenDeviceIO.Visio
             try { s.CellsU["VerticalAlign"].FormulaU = middle ? "1" : "0"; } catch { }
         }
 
+        // Escape each path segment but keep the "/" between brand and model.
+        private static string EscapeId(string id) =>
+            string.Join("/", Array.ConvertAll(id.Split('/'), Uri.EscapeDataString));
+
         private static double In(double mm) => mm * MmToIn;
 
-        private static void NoFill(Visio.Shape s) { try { s.CellsU["FillPattern"].FormulaU = "0"; } catch { } }
-        private static void NoLine(Visio.Shape s) { try { s.CellsU["LinePattern"].FormulaU = "0"; } catch { } }
-        private static void SetFill(Visio.Shape s, string hex)
+        private static void NoFill(VisioApi.Shape s) { try { s.CellsU["FillPattern"].FormulaU = "0"; } catch { } }
+        private static void NoLine(VisioApi.Shape s) { try { s.CellsU["LinePattern"].FormulaU = "0"; } catch { } }
+        private static void SetFill(VisioApi.Shape s, string hex)
         {
             try { s.CellsU["FillForegnd"].FormulaU = $"RGB({HexToRgb(hex)})"; s.CellsU["FillPattern"].FormulaU = "1"; }
             catch { }

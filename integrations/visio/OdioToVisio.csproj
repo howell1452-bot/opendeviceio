@@ -1,33 +1,44 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    OpenDeviceIO -> Microsoft Visio importer (developer preview).
+    OpenDeviceIO -> Microsoft Visio importer.
 
     A small console app that attaches to a running Visio (or launches one), fetches
     a device's DrawProgram from the OpenDeviceIO API (?format=draw), and draws the
     schematic block onto the active page via the Visio COM API. This deliberately
     sidesteps .vssx stencil authoring (which proved unreliable) by drawing live
-    shapes. A proper ribbon add-in can wrap the same draw routine later.
+    shapes. It runs alongside Visio; it is not a ribbon button.
 
-    Target: .NET Framework 4.8. The Visio interop assembly comes from NuGet so this
-    builds without Visio installed; Visio is required only at run time.
-
-    NOT compiled/tested in this repo's environment — build in Visual Studio and
-    iterate against your Visio. Visio COM cell names/units are the most likely thing
-    to need tweaking.
+    Target: .NET Framework 4.8. The Visio interop types come from the
+    Visio2013.PrimaryInteropAssembly NuGet (author Microsoft) and are embedded, so
+    Microsoft.Office.Interop.Visio.dll is not shipped. Visio is required only at
+    run time.
   -->
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
     <AssemblyName>OdioToVisio</AssemblyName>
     <RootNamespace>OpenDeviceIO.Visio</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Office.Interop.Visio" Version="15.0.4569" />
+    <PackageReference Include="Visio2013.PrimaryInteropAssembly" Version="1.0.0.4" />
+    <Reference Include="System.Net.Http" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
+
+  <!-- Embed the Visio interop types so the PIA is not shipped next to the exe. -->
+  <Target Name="EmbedVisioInteropTypes" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <ReferencePath Condition="'%(FileName)' == 'Microsoft.Office.Interop.Visio'">
+        <EmbedInteropTypes>true</EmbedInteropTypes>
+        <Private>false</Private>
+      </ReferencePath>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(FileName)' == 'Microsoft.Office.Interop.Visio'" />
+    </ItemGroup>
+  </Target>
 
 </Project>

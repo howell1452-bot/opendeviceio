@@ -1,0 +1,345 @@
+{
+  "programs": [
+    {
+      "units": "mm",
+      "width": 114.8,
+      "height": 72,
+      "title": "Crestron AM3-212-I KIT",
+      "ops": [
+        {
+          "op": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 114.8,
+          "h": 72,
+          "stroke": true,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 59,
+          "x2": 114.8,
+          "y2": 59,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "text",
+          "x": 57.4,
+          "y": 65.5,
+          "h": 4,
+          "value": "Crestron AM3-212-I KIT",
+          "align": "center",
+          "valign": "middle",
+          "bold": true,
+          "maxWidth": 108.8,
+          "layer": "TEXT"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 54.5,
+          "x2": -7,
+          "y2": 54.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 54.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 54.5,
+          "label": "HDMI INPUT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 56.4,
+          "h": 2.6,
+          "value": "HDMI INPUT",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 24.699999999999996,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 52.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 24.699999999999996,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 114.8,
+          "y1": 54.5,
+          "x2": 121.8,
+          "y2": 54.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 121.8,
+          "y": 54.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 121.8,
+          "y": 54.5,
+          "label": "HDMI OUTPUT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 56.4,
+          "h": 2.6,
+          "value": "HDMI OUTPUT",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 52.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 114.8,
+          "y1": 45.5,
+          "x2": 121.8,
+          "y2": 45.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 121.8,
+          "y": 45.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 121.8,
+          "y": 45.5,
+          "label": "USB"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 47.4,
+          "h": 2.6,
+          "value": "USB",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 43.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 114.8,
+          "y1": 36.5,
+          "x2": 121.8,
+          "y2": 36.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 121.8,
+          "y": 36.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 121.8,
+          "y": 36.5,
+          "label": "LAN"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 38.4,
+          "h": 2.6,
+          "value": "LAN",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 34.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 114.8,
+          "y1": 27.5,
+          "x2": 121.8,
+          "y2": 27.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 121.8,
+          "y": 27.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 121.8,
+          "y": 27.5,
+          "label": "Wi-Fi"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 29.4,
+          "h": 2.6,
+          "value": "Wi-Fi",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 25.6,
+          "h": 2,
+          "value": "internal-antenna",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 114.8,
+          "y1": 18.5,
+          "x2": 121.8,
+          "y2": 18.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 121.8,
+          "y": 18.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 121.8,
+          "y": 18.5,
+          "label": "USB-C (AM-TX3-100-I Adaptor) 1"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 20.4,
+          "h": 2.6,
+          "value": "USB-C (AM-TX3-100-I Adaptor) 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 16.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 114.8,
+          "y1": 9.5,
+          "x2": 121.8,
+          "y2": 9.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 121.8,
+          "y": 9.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 121.8,
+          "y": 9.5,
+          "label": "USB-C (AM-TX3-100-I Adaptor) 2"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 11.4,
+          "h": 2.6,
+          "value": "USB-C (AM-TX3-100-I Adaptor) 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 111.8,
+          "y": 7.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 74.1,
+          "layer": "PORTS"
+        }
+      ]
+    }
+  ],
+  "cables": [],
+  "warnings": [],
+  "fileBase": "crestron-am3-212-i-kit"
+}

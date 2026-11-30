@@ -1,33 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  AutoCAD auto-loader manifest. To install as an auto-loading bundle, copy the
-  built add-in into a folder named "OdioImport.bundle" with this layout under
-  %APPDATA%\Autodesk\ApplicationPlugins\ :
+  AutoCAD autoloader manifest for OdioImport.bundle. Install by placing the bundle
+  folder under %APPDATA%\Autodesk\ApplicationPlugins\ :
 
     OdioImport.bundle\
-      PackageContents.xml         (this file)
+      PackageContents.xml
       Contents\
-        OdioImport.dll            (build output)
-        Newtonsoft.Json.dll       (dependency)
+        net48\   OdioImport.dll, Newtonsoft.Json.dll          (AutoCAD 2019-2024, .NET Framework 4.8)
+        net8\    OdioImport.dll, Newtonsoft.Json.dll, deps    (AutoCAD 2025-2026, .NET 8)
+        net10\   OdioImport.dll, Newtonsoft.Json.dll, deps    (AutoCAD 2027, .NET 10)
 
-  AutoCAD then registers the ODIOIMPORT command on demand. SeriesMin/Max cover
-  AutoCAD 2018 (R22.0) through 2024 (R24.3); widen for newer releases.
+  AutoCAD picks the ComponentEntry whose SeriesMin/SeriesMax matches the running
+  release and registers the ODIOIMPORT command on demand.
 -->
 <ApplicationPackage SchemaVersion="1.0"
                     AppVersion="0.1.0"
+                    ProductCode="{5B8E2F14-0D3C-4E8A-9C61-7A2B4D9E0F31}"
+                    UpgradeCode="{6F2D1A40-7C2E-4B8A-9B1E-0D9A6E2C11A1}"
                     Name="OpenDeviceIO Import"
                     Description="Import OpenDeviceIO (.odio) device blocks into AutoCAD"
-                    Author="OpenDeviceIO">
+                    Author="OpenDeviceIO"
+                    HelpFile="https://opendeviceio.org/tools">
   <CompanyDetails Name="OpenDeviceIO" Url="https://opendeviceio.org" />
-  <Components Description="net48">
-    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R22.0" SeriesMax="R24.3" />
-    <ComponentEntry AppName="OdioImport"
-                    ModuleName="./Contents/OdioImport.dll"
-                    LoadOnAutoCADStartup="false"
-                    LoadOnCommandInvocation="true">
-      <Commands GroupName="ODIO">
-        <Command Global="ODIOIMPORT" Local="ODIOIMPORT" />
-      </Commands>
+  <Components Description="AutoCAD 2019-2024 (.NET Framework 4.8)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R23.0" SeriesMax="R24.3" />
+    <ComponentEntry AppName="OdioImport" ModuleName="./Contents/net48/OdioImport.dll"
+                    LoadOnAutoCADStartup="false" LoadOnCommandInvocation="true">
+      <Commands GroupName="ODIO"><Command Global="ODIOIMPORT" Local="ODIOIMPORT" /></Commands>
+    </ComponentEntry>
+  </Components>
+  <Components Description="AutoCAD 2025-2026 (.NET 8)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1" />
+    <ComponentEntry AppName="OdioImport" ModuleName="./Contents/net8/OdioImport.dll"
+                    LoadOnAutoCADStartup="false" LoadOnCommandInvocation="true">
+      <Commands GroupName="ODIO"><Command Global="ODIOIMPORT" Local="ODIOIMPORT" /></Commands>
+    </ComponentEntry>
+  </Components>
+  <Components Description="AutoCAD 2027 (.NET 10)">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" />
+    <ComponentEntry AppName="OdioImport" ModuleName="./Contents/net10/OdioImport.dll"
+                    LoadOnAutoCADStartup="false" LoadOnCommandInvocation="true">
+      <Commands GroupName="ODIO"><Command Global="ODIOIMPORT" Local="ODIOIMPORT" /></Commands>
     </ComponentEntry>
   </Components>
 </ApplicationPackage>

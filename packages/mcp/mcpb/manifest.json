@@ -1,0 +1,52 @@
+{
+  "manifest_version": "0.3",
+  "name": "opendeviceio",
+  "display_name": "OpenDeviceIO",
+  "version": "0.1.0",
+  "description": "Search the OpenDeviceIO registry, fetch .odio device documents and I/O tables, and validate proposed designs.",
+  "author": {
+    "name": "OpenDeviceIO",
+    "url": "https://opendeviceio.org"
+  },
+  "homepage": "https://opendeviceio.org/tools",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/howell1452-bot/opendeviceio"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": {
+        "ODIO_API_BASE": "https://opendeviceio.org"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_devices",
+      "description": "Search the registry by text, manufacturer, category, kind or connector."
+    },
+    {
+      "name": "get_device",
+      "description": "Fetch the full .odio document for a registry id."
+    },
+    {
+      "name": "get_io_table",
+      "description": "Get the standardized I/O table for a device id."
+    },
+    {
+      "name": "validate_design",
+      "description": "Validate a proposed .odio document, including modular-chassis slot fit."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

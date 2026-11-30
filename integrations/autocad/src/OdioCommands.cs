@@ -40,12 +40,12 @@ namespace OpenDeviceIO.AutoCAD
             DocumentPrograms doc2;
             try
             {
-                string url = $"{ApiBase}/api/v1/devices/{Uri.EscapeUriString(id)}?format=draw";
+                string url = $"{ApiBase}/api/v1/devices/{EscapeId(id)}?format=draw";
                 ed.WriteMessage($"\nFetching {url} ...");
                 string json = Http.GetStringAsync(url).GetAwaiter().GetResult();
                 doc2 = JsonConvert.DeserializeObject<DocumentPrograms>(json);
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
                 ed.WriteMessage($"\nODIO: fetch/parse failed: {ex.Message}");
                 return;
@@ -186,6 +186,10 @@ namespace OpenDeviceIO.AutoCAD
             lt.Add(ltr);
             tr.AddNewlyCreatedDBObject(ltr, true);
         }
+
+        // Escape each path segment but keep the "/" between brand and model.
+        private static string EscapeId(string id) =>
+            string.Join("/", Array.ConvertAll(id.Split('/'), Uri.EscapeDataString));
 
         private static string BlockName(string title)
         {

@@ -1,0 +1,1001 @@
+{
+  "programs": [
+    {
+      "units": "mm",
+      "width": 104.92,
+      "height": 180,
+      "title": "Lightware UCX-4x2-HC60D",
+      "ops": [
+        {
+          "op": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 104.92,
+          "h": 180,
+          "stroke": true,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 167,
+          "x2": 104.92,
+          "y2": 167,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "text",
+          "x": 52.46,
+          "y": 175.2,
+          "h": 4,
+          "value": "Lightware UCX-4x2-HC60D",
+          "align": "center",
+          "valign": "middle",
+          "bold": true,
+          "maxWidth": 98.92,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 52.46,
+          "y": 170.4,
+          "h": 2.3,
+          "value": "24 VDC · 150 W max",
+          "align": "center",
+          "valign": "middle",
+          "maxWidth": 98.92,
+          "layer": "TEXT"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 162.5,
+          "x2": -7,
+          "y2": 162.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 162.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 162.5,
+          "label": "HDMI IN 1"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 164.4,
+          "h": 2.6,
+          "value": "HDMI IN 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 160.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 153.5,
+          "x2": -7,
+          "y2": 153.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 153.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 153.5,
+          "label": "HDMI IN 2"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 155.4,
+          "h": 2.6,
+          "value": "HDMI IN 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 151.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 144.5,
+          "x2": -7,
+          "y2": 144.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 144.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 144.5,
+          "label": "OCS SENSOR"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 146.4,
+          "h": 2.6,
+          "value": "OCS SENSOR",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 142.6,
+          "h": 2,
+          "value": "Phoenix",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 135.5,
+          "x2": -7,
+          "y2": 135.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 135.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 135.5,
+          "label": "DC IN (24V)"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 137.4,
+          "h": 2.6,
+          "value": "DC IN (24V)",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 133.6,
+          "h": 2,
+          "value": "Phoenix Power",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 27.169999999999998,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 162.5,
+          "x2": 111.92,
+          "y2": 162.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 162.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 162.5,
+          "label": "USB-C IN 1"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 164.4,
+          "h": 2.6,
+          "value": "USB-C IN 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 160.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 153.5,
+          "x2": 111.92,
+          "y2": 153.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 153.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 153.5,
+          "label": "USB-C IN 2"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 155.4,
+          "h": 2.6,
+          "value": "USB-C IN 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 151.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 144.5,
+          "x2": 111.92,
+          "y2": 144.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 144.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 144.5,
+          "label": "HDMI OUT 1"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 146.4,
+          "h": 2.6,
+          "value": "HDMI OUT 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 142.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 135.5,
+          "x2": 111.92,
+          "y2": 135.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 135.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 135.5,
+          "label": "HDMI OUT 2"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 137.4,
+          "h": 2.6,
+          "value": "HDMI OUT 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 133.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 126.5,
+          "x2": 111.92,
+          "y2": 126.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 126.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 126.5,
+          "label": "AUDIO OUT (L/R)"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 128.4,
+          "h": 2.6,
+          "value": "AUDIO OUT (L/R)",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 124.6,
+          "h": 2,
+          "value": "Phoenix",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 117.5,
+          "x2": 111.92,
+          "y2": 117.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 117.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 117.5,
+          "label": "Dante"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 119.4,
+          "h": 2.6,
+          "value": "Dante",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 115.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 108.5,
+          "x2": 111.92,
+          "y2": 108.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 108.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 108.5,
+          "label": "ETHERNET — Secure Control"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 110.4,
+          "h": 2.6,
+          "value": "ETHERNET — Secure Control",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 106.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 99.5,
+          "x2": 111.92,
+          "y2": 99.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 99.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 99.5,
+          "label": "ETHERNET — Utility AV"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 101.4,
+          "h": 2.6,
+          "value": "ETHERNET — Utility AV",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 97.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 90.5,
+          "x2": 111.92,
+          "y2": 90.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 90.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 90.5,
+          "label": "ETHERNET — Configurable"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 92.4,
+          "h": 2.6,
+          "value": "ETHERNET — Configurable",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 88.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 81.5,
+          "x2": 111.92,
+          "y2": 81.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 81.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 81.5,
+          "label": "RS-232 1"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 83.4,
+          "h": 2.6,
+          "value": "RS-232 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 79.6,
+          "h": 2,
+          "value": "Phoenix",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 72.5,
+          "x2": 111.92,
+          "y2": 72.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 72.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 72.5,
+          "label": "RS-232 2"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 74.4,
+          "h": 2.6,
+          "value": "RS-232 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 70.6,
+          "h": 2,
+          "value": "Phoenix",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 63.5,
+          "x2": 111.92,
+          "y2": 63.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 63.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 63.5,
+          "label": "GPIO"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 65.4,
+          "h": 2.6,
+          "value": "GPIO",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 61.6,
+          "h": 2,
+          "value": "Phoenix",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 54.5,
+          "x2": 111.92,
+          "y2": 54.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 54.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 54.5,
+          "label": "USB-C (peripherals) 1"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 56.4,
+          "h": 2.6,
+          "value": "USB-C (peripherals) 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 52.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 45.5,
+          "x2": 111.92,
+          "y2": 45.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 45.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 45.5,
+          "label": "USB-C (peripherals) 2"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 47.4,
+          "h": 2.6,
+          "value": "USB-C (peripherals) 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 43.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 36.5,
+          "x2": 111.92,
+          "y2": 36.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 36.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 36.5,
+          "label": "USB-A (peripherals) 1"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 38.4,
+          "h": 2.6,
+          "value": "USB-A (peripherals) 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 34.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 27.5,
+          "x2": 111.92,
+          "y2": 27.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 27.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 27.5,
+          "label": "USB-A (peripherals) 2"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 29.4,
+          "h": 2.6,
+          "value": "USB-A (peripherals) 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 25.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 18.5,
+          "x2": 111.92,
+          "y2": 18.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 18.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 18.5,
+          "label": "DEVICE PORT — Host USB-B"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 20.4,
+          "h": 2.6,
+          "value": "DEVICE PORT — Host USB-B",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 16.6,
+          "h": 2,
+          "value": "USB-B",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 104.92,
+          "y1": 9.5,
+          "x2": 111.92,
+          "y2": 9.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 111.92,
+          "y": 9.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 111.92,
+          "y": 9.5,
+          "label": "SERVICE"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 11.4,
+          "h": 2.6,
+          "value": "SERVICE",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 101.92,
+          "y": 7.6,
+          "h": 2,
+          "value": "USB B Mini",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 61.75,
+          "layer": "PORTS"
+        }
+      ]
+    }
+  ],
+  "cables": [],
+  "warnings": [],
+  "fileBase": "lightware-ucx-4x2-hc60d"
+}

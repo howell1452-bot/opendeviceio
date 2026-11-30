@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  WiX v5 installer for the OpenDeviceIO Visio importer. Installs OdioToVisio.exe (+
-  deps) per-user and adds a Start-menu shortcut. Run it with Visio open; it prompts
-  for a device id and draws the block onto the active page. Build:
+  WiX v5 installer for the OpenDeviceIO Visio importer. Installs OdioToVisio.exe,
+  its config and Newtonsoft.Json.dll per-user and adds a Start-menu shortcut. Run it
+  with Visio open; it prompts for a device id and draws the block onto the active
+  page. Build:
 
-    dotnet tool install --global wix
+    dotnet tool install -g wix
     wix extension add -g WixToolset.UI.wixext
-    wix build installer/OdioToVisio.wxs -d BinDir=bin/Release/net48 ^
+    wix build installer/OdioToVisio.wxs -bindpath BinDir=bin/Release/net48 ^
       -ext WixToolset.UI.wixext -o OdioToVisio.msi
 
   NOTE: this ships the runnable tool, not an in-ribbon add-in. A VSTO/COM ribbon
-  add-in is the polished UX but needs the Office/VSTO developer toolchain to build
-  (see integrations/RELEASING.md). Not built/tested in this repo.
+  add-in is out of scope. CI pins WiX 5.0.2. The Visio PIA is embedded, so it is
+  not installed. Per-user files use an HKCU registry KeyPath plus RemoveFolder
+  (ICE38/ICE64).
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
@@ -24,7 +26,7 @@
     <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
     <MediaTemplate EmbedCab="yes" />
     <ui:WixUI Id="WixUI_Minimal" />
-    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <WixVariable Id="WixUILicenseRtf" Value="installer\License.rtf" />
     <Feature Id="Main" Title="OpenDeviceIO Visio Importer" Level="1">
       <ComponentGroupRef Id="App" />
     </Feature>
@@ -41,16 +43,21 @@
     </StandardDirectory>
 
     <ComponentGroup Id="App">
-      <Component Directory="AppDir" Guid="*">
-        <File Id="OdioToVisioExe" Source="!(bindpath.BinDir)\OdioToVisio.exe" />
+      <Component Id="CmpExe" Directory="AppDir" Guid="d6a5ea03-de14-47b0-bd05-7bf9bdc9c4db">
+        <File Id="OdioToVisioExe" Source="!(bindpath.BinDir)\OdioToVisio.exe" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\VisioImporter" Name="exe" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveAppDir" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsDir" Directory="ProgramsDir" On="uninstall" />
       </Component>
-      <Component Directory="AppDir" Guid="*">
-        <File Source="!(bindpath.BinDir)\Newtonsoft.Json.dll" />
+      <Component Id="CmpJson" Directory="AppDir" Guid="4c72d093-c3b5-4b89-af39-abccd943ce5b">
+        <File Id="NewtonsoftJson" Source="!(bindpath.BinDir)\Newtonsoft.Json.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\VisioImporter" Name="json" Type="integer" Value="1" KeyPath="yes" />
       </Component>
-      <Component Directory="AppDir" Guid="*">
-        <File Source="!(bindpath.BinDir)\Microsoft.Office.Interop.Visio.dll" />
+      <Component Id="CmpConfig" Directory="AppDir" Guid="2accd417-ace9-4703-92bb-2816c758ccbd">
+        <File Id="OdioToVisioConfig" Source="!(bindpath.BinDir)\OdioToVisio.exe.config" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\VisioImporter" Name="config" Type="integer" Value="1" KeyPath="yes" />
       </Component>
-      <Component Directory="MenuDir" Guid="*">
+      <Component Id="CmpShortcut" Directory="MenuDir" Guid="*">
         <Shortcut Id="OdioToVisioShortcut"
                   Name="OpenDeviceIO Visio Importer"
                   Target="[#OdioToVisioExe]"

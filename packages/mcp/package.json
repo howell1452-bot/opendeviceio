@@ -4,16 +4,18 @@
   "description": "Model Context Protocol server over the OpenDeviceIO registry: lets AI agents search devices, fetch .odio documents and render-ready I/O tables, and validate proposed designs (incl. modular-chassis slot fit) as tools — ground truth for AV/IT system-design assistants.",
   "license": "Apache-2.0",
   "type": "module",
+  "publishConfig": { "access": "public" },
   "bin": { "odio-mcp": "./dist/index.js" },
   "main": "./dist/index.js",
   "files": ["dist", "README.md"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
     "start": "node dist/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@opendeviceio/sdk": "*",
+    "@opendeviceio/sdk": "^0.1.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {
