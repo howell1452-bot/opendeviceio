@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 // Stamp a plugin release version (x.y.z) into the manifests the installers ship.
+// Stamping the version a file already has is a success: the plugins-v0.1.0
+// tag failed because every manifest already said 0.1.0 and an unchanged file
+// was treated as a miss.
 // Usage: node scripts/stamp-plugin-version.mjs 0.1.0
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -9,36 +12,57 @@ if (!/^\d+\.\d+\.\d+$/.test(version ?? "")) {
   process.exit(2);
 }
 
-function replace(path, re, to) {
+// Each pattern captures the text before the version and the closing quote.
+// Exactly one match is required, so a renamed attribute fails instead of
+// silently leaving the old version in place. Only the captured value is
+// replaced, which keeps surrounding whitespace and leaves an already-correct
+// file byte-for-byte unchanged.
+const targets = [
+  {
+    path: "integrations/autocad/PackageContents.xml",
+    source: String.raw`(AppVersion\s*=\s*")[^"]*(")`,
+  },
+  {
+    // Package/@Version only. SchemaVersion and the XML declaration stay put.
+    path: "integrations/autocad/installer/OdioImport.wxs",
+    source: String.raw`(<Package\b[^>]*\bVersion=")[^"]*(")`,
+  },
+  {
+    path: "integrations/visio/installer/OdioToVisio.wxs",
+    source: String.raw`(<Package\b[^>]*\bVersion=")[^"]*(")`,
+  },
+  {
+    // (?<![A-Za-z_]) so "manifestVersion" is left alone.
+    path: "integrations/indesign/manifest.json",
+    source: String.raw`((?<![A-Za-z_])"version"\s*:\s*")[^"]*(")`,
+  },
+  {
+    // "manifest_version" is left alone by the same lookbehind.
+    path: "packages/mcp/mcpb/manifest.json",
+    source: String.raw`((?<![A-Za-z_])"version"\s*:\s*")[^"]*(")`,
+  },
+];
+
+function stamp(path, source) {
   const before = readFileSync(path, "utf8");
-  const after = before.replace(re, to);
-  if (after === before) {
+  const found = [...before.matchAll(new RegExp(source, "g"))];
+  if (found.length !== 1) {
     console.error(`version stamp missed ${path}`);
     process.exit(1);
   }
-  writeFileSync(path, after);
-  console.log(`stamped ${path} -> ${version}`);
+  const after = before.replace(new RegExp(source), (_match, prefix, suffix) => {
+    return `${prefix}${version}${suffix}`;
+  });
+  const checked = [...after.matchAll(new RegExp(source, "g"))];
+  if (
+    checked.length !== 1 ||
+    checked[0][0] !== `${checked[0][1]}${version}${checked[0][2]}`
+  ) {
+    console.error(`version stamp missed ${path}`);
+    process.exit(1);
+  }
+  if (after !== before) writeFileSync(path, after);
+  console.log(`${after === before ? "unchanged" : "stamped"} ${path} -> ${version}`);
 }
 
-// (?<![A-Za-z_]) so "manifest_version" / "manifestVersion" are left alone.
-const jsonVersion = /(?<![A-Za-z_])"version":\s*"[^"]*"/;
-
-replace(
-  "integrations/autocad/PackageContents.xml",
-  /AppVersion="[^"]*"/,
-  `AppVersion="${version}"`
-);
-// Version sits on its own line inside <Package>, and it is the only Version
-// attribute in each file.
-replace(
-  "integrations/autocad/installer/OdioImport.wxs",
-  /Version="[^"]*"/,
-  `Version="${version}"`
-);
-replace(
-  "integrations/visio/installer/OdioToVisio.wxs",
-  /Version="[^"]*"/,
-  `Version="${version}"`
-);
-replace("integrations/indesign/manifest.json", jsonVersion, `"version": "${version}"`);
-replace("packages/mcp/mcpb/manifest.json", jsonVersion, `"version": "${version}"`);
+for (const target of targets) stamp(target.path, target.source);

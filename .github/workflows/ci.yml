@@ -138,6 +138,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Plugin version stamp matches every manifest
+        run: node scripts/stamp-plugin-version.test.mjs
+
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
