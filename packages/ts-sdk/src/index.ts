@@ -24,8 +24,24 @@ export {
   OdioValidationError,
   deviceSchema,
   type ValidationError,
+  type ValidationWarning,
   type ValidationResult
 } from "./validate.js";
+
+export {
+  PINOUT_LIBRARY_VERSION,
+  PINOUTS,
+  listPinouts,
+  getPinout,
+  isKnownPinout,
+  resolvePinout,
+  pinoutWarnings,
+  type PinoutEntry,
+  type PinoutPole,
+  type PinPole,
+  type ResolvedPinout,
+  type PinoutWarning
+} from "./pinouts.js";
 
 export {
   inputPorts,

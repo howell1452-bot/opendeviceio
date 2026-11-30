@@ -80,9 +80,9 @@ npm install
 npm run dev        # runs `sync-schema` first (predev), then `next dev` on :3000
 ```
 
-`npm run sync-schema` copies `../../schema/v0.1/*.schema.json` into
-`public/schema/v0.1/` **byte-for-byte** so the canonical files are served at their
-versioned `$id` URLs. It runs automatically before `dev` and `build`.
+`npm run sync-schema` copies `../../schema/v0.1/*.schema.json` and
+`pinouts.json` into `public/schema/v0.1/` **byte-for-byte** so the canonical files
+are served at their versioned URLs. It runs automatically before `dev` and `build`.
 
 ## Build
 

@@ -37,7 +37,7 @@ export type Port = {
    */
   poleCount?: number;
   /**
-   * Optional pole-to-function map for pin-level detail (e.g. Phoenix RS-232 pinout).
+   * Optional pole-to-function map for pin-level detail (e.g. Phoenix RS-232 pinout). When present, this is the pin map: it fully overrides port.pinout.
    */
   poles?: {
     pole: number;
@@ -52,6 +52,17 @@ export type Port = {
      */
     [k: string]: unknown;
   }[];
+  /**
+   * Id of a standard pinout in schema/v0.1/pinouts.json. Resolving it yields the same shape as poles[]. Ignored when poles[] is present. If poleCount is also set, it must equal the template length.
+   */
+  pinout?:
+    | "balanced-audio-3"
+    | "balanced-audio-5"
+    | "unbalanced-audio-2"
+    | "rs232-3"
+    | "rs232-5"
+    | "relay-2"
+    | "relay-3";
   link?: Link;
   /**
    * One or more concurrent logical signal flows carried by this connector. A single network or USB connector commonly carries several (e.g. Dante + AES67 + AV-over-IP + control + general LAN).
@@ -300,7 +311,7 @@ export type SignalVideo = {
  */
 export type SignalDirection = "input" | "output" | "bidirectional";
 /**
- * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+ * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
  */
 export type Channels = number;
 export type SignalAudio = {

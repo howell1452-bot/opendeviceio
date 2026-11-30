@@ -37,8 +37,28 @@ if (!result.valid) {
 `validate(obj)` never throws and returns:
 
 ```ts
-{ valid: boolean; errors: ValidationError[] }
+{ valid: boolean; errors: ValidationError[]; warnings: ValidationWarning[] }
 // ValidationError = { path, keyword, message, params }
+// ValidationWarning = { path, keyword, message, params }
+```
+
+`warnings` is always an array. A document can be valid and still warn — today, when
+a port sets both `pinout` and `poles[]` (`poles[]` wins; the template is not applied).
+
+### Pinouts
+
+`port.pinout` names a template in the bundled copy of `schema/v0.1/pinouts.json`.
+`resolvePinout(port)` returns the same shape as `poles[]`, or `undefined` when the
+port has no pin map. A present `poles[]` array is a full override. Unknown ids fail
+`validate()`. If `poleCount` is also set it must equal the template length. The SDK
+does not infer a pinout from transport or pole count.
+
+```ts
+import { resolvePinout, getPinout } from "@opendeviceio/sdk";
+
+resolvePinout({ pinout: "rs232-3" })?.poles;
+// [{ pole: 1, function: "tx", label: "TX" }, …]
+getPinout("balanced-audio-3")?.poles.map((p) => p.label); // ["+", "-", "G"]
 ```
 
 ### Parse with typed result (throws on invalid)
@@ -114,7 +134,7 @@ categoryLabel("av/amplifier/power");             // "Power amplifier"
 
 | Command            | Description                                                                 |
 | ------------------ | --------------------------------------------------------------------------- |
-| `npm run gen-types`| Regenerate `src/schema.ts`, `src/types.ts` (canonical schemas) and `src/category-vocab.ts` (`vocab/`). |
+| `npm run gen-types`| Regenerate `src/schema.ts`, `src/types.ts` (canonical schemas), `src/pinouts-data.ts` (`schema/v0.1/pinouts.json`), and `src/category-vocab.ts` (`vocab/`). |
 | `npm run build`    | Run `gen-types`, then compile ESM + CJS with type declarations into `dist/`.|
 | `npm test`         | Run the Vitest suite (conformance corpus + accessor unit tests).            |
 | `npm run validate` | Validate `.odio` files (legacy `.odio.json` too; defaults to the repo example corpus) via CLI. |

@@ -11,7 +11,7 @@ sub-assemblies, multiplying quantities), including modular-chassis frames + card
 | Target | id | Output |
 | --- | --- | --- |
 | EasySchematic | `easyschematic` | Device-template JSON for EasySchematic's importer. |
-| AutoCAD DXF | `dxf` | A schematic-block DXF (AC1027 / opens in AutoCAD 2018+). |
+| AutoCAD DXF | `dxf` | A schematic-block DXF (AC1027 / AutoCAD 2018+ and LT). Editable attributes, ByLayer colours on named `ODIO-*` layers, and a sibling `_EXPANDED` block when a connector can show per-pin. |
 | I/O table (SVG) | `table-svg` | The standardized I/O table as a vector SVG for spec sheets. |
 | I/O table (HTML) | `table-html` | A self-contained HTML page embedding the table + source `.odio`. |
 | AVCAD | `avcad` | Registered **stub** (`export()` throws `NotImplementedError`). |
@@ -26,15 +26,22 @@ sub-assemblies, multiplying quantities), including modular-chassis frames + card
   (count-expanded), typed by a **primary** signal (domain priority
   video > audio > control > network > data > power); other concurrent flows are
   summarized rather than fanned out. Every adapter agrees on the ports a device exposes.
-- **`block.ts`** — the AVCAD-style block model (title, power subtitle, prettified
-  connectors, two-column I/O).
+- **`block.ts`** — the schematic-block model (header identity, compact connector
+  abbreviations, inputs left / outputs right / bidirectional on both sides).
+  `pinInstances` can expand a connector that has a `poles[]` pin map (or a resolved
+  pinout library entry) into one row per pin; a bare channel count is not a pin map.
+  The default view stays one row per connector.
 - **`table.ts`** — the standardized **I/O-table** projection (rows grouped Input /
   Output / Bidirectional / Power; columns Label · Dir · Connector · Link · Signals;
   bundles add per-device sections + a components list; chassis cards labelled by slot).
 - **`drawops.ts`** — a host-agnostic **DrawProgram** (rect/line/circle/text/connection
-  ops in mm, origin bottom-left, Y up). `dxf.ts` renders it, and the native AutoCAD /
-  Visio / InDesign integrations consume the same program (via `?format=draw` on the API),
-  so every surface draws identical blocks. `buildDeviceProgram` / `buildDevicePrograms`.
+  ops plus editable `fields`, in mm, origin bottom-left, Y up). Shared layout: rounded
+  body, manufacturer | model header, centered SYSTEM_ID row, port area, and a footer
+  of LOCATION | POWER | MOUNT_STYLE. `dxf.ts` renders it (ATTDEF/ATTRIB for fields;
+  two block definitions when pins can expand). The native AutoCAD / Visio / InDesign
+  integrations consume the same program (via `?format=draw` on the API), so every
+  surface draws identical blocks. `buildDeviceProgram` / `buildDeviceProgramPair` /
+  `buildDevicePrograms`.
 
 ## CLI: `odio-export`
 
@@ -45,6 +52,9 @@ odio-export <input.odio> [--target <id>] [-o <out>]    (.odio or legacy .odio.js
                  easyschematic | dxf | table-svg | table-html | avcad
   --es-format    EasySchematic envelope: array | bulk (default: array)
   --out,    -o   output file path (default: alongside the input)
+  --pin-view     DXF only: which block to INSERT — collapsed | expanded | both
+                 (default: collapsed). The `_EXPANDED` definition is still written
+                 into the file when any connector can expand.
 ```
 
 The input is validated against the ODIO v0.1 schema before export; invalid documents

@@ -74,8 +74,9 @@ export default async function AuthorPage({
           <>
             <p className="mt-3 max-w-2xl text-slate-600">
               Editing{" "}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm">{row.id}</code>.
-              The full document is editable (nothing is dropped). Fix or update it, then{" "}
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm">{row.id}</code>{" "}
+              in the source editor. The create form is for new devices only, so this path
+              keeps every field (nothing is dropped). Fix or update it, then{" "}
               {isMember
                 ? "publish the update for your brand."
                 : user
@@ -122,7 +123,8 @@ export default async function AuthorPage({
       <p className="text-sm font-medium uppercase tracking-wide text-brand-700">Tools</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">Author an .odio file</h1>
       <p className="mt-3 max-w-2xl text-slate-600">
-        Describe a device&apos;s I/O once and get a validated{" "}
+        Describe a device&apos;s I/O once — including connector count, channels, pole
+        count, a pinout, and pin labels — and get a validated{" "}
         <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm">.odio</code> file plus
         the standardized I/O table — no hand-editing, all in your browser. Download it for a spec
         sheet, or{" "}

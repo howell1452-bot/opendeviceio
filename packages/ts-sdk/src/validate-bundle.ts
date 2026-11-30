@@ -14,6 +14,7 @@ import {
   toValidationError,
   OdioValidationError
 } from "./validate.js";
+import { pinoutWarnings } from "./pinouts.js";
 
 type AjvInstance = InstanceType<typeof Ajv2020>;
 
@@ -54,10 +55,11 @@ function runValidator(
   fn: ValidateFunction<unknown>,
   obj: unknown
 ): ValidationResult {
+  const warnings = pinoutWarnings(obj);
   const valid = fn(obj) as boolean;
-  if (valid) return { valid: true, errors: [] };
+  if (valid) return { valid: true, errors: [], warnings };
   const errors = (fn.errors ?? []).map(toValidationError);
-  return { valid: false, errors };
+  return { valid: false, errors, warnings };
 }
 
 /**

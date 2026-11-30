@@ -8,14 +8,24 @@ export {
   mapSignalType
 } from "./mappings.js";
 export { EasySchematicAdapter } from "./easyschematic.js";
-export { DxfAdapter } from "./dxf.js";
+export { DxfAdapter, COLOR_BYLAYER, DXF_LAYERS } from "./dxf.js";
 export { AvcadAdapter } from "./stubs.js";
 export { TableSvgAdapter, renderTableSvg } from "./table-svg.js";
 export { TableHtmlAdapter, renderTableHtml } from "./table-html.js";
 export {
   buildDeviceProgram,
   buildDevicePrograms,
+  uniqueRowCount,
+  totalRowCount,
+  buildDeviceProgramPair,
+  LAYER_BODY,
+  LAYER_PIN,
+  LAYER_TEXT,
+  LAYER_ATTR,
+  LAYER_CONN_TYPE,
   type DrawProgram,
+  type DrawProgramIdentity,
+  type DrawField,
   type DrawOp,
   type DrawAlign,
   type DocumentPrograms
@@ -35,15 +45,25 @@ export {
   prettifyConnector,
   connectorTypeLabel,
   powerSubtitle,
+  powerInputPin,
+  blockPortType,
+  connectorAbbrev,
+  BIDI_TYPE_TAG,
   type BlockModel,
-  type BlockPort
+  type BlockPort,
+  type BlockDeviceView
 } from "./block.js";
 export {
   expandConnectors,
   expandPort,
+  countedLabel,
+  pinInstances,
+  isExpandableConnector,
+  deviceHasExpandablePins,
   PRIMARY_DOMAIN_PRIORITY,
   type ExpandedConnector,
   type PortDirection,
-  type SignalView
+  type SignalView,
+  type PinView
 } from "./ports.js";
 export { adapters, adapterIds, getAdapter } from "./registry.js";

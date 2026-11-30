@@ -33,9 +33,12 @@ A device's ports are the heart of the format. Each **port** separates three thin
    domain (`video`, `audio`, `control`, `network`, `data`, `power`).
 
 This lets one connector carry many flows at once (e.g. one RJ45 carrying Dante + AES67 +
-general LAN), and keeps the physical pole count (`poleCount`) separate from the number of
-independent signal circuits (`signal.channels`). See the spec for the full model and the
-RS-232-vs-8×-GPIO worked example.
+general LAN), and keeps three numbers separate: how many identical connectors an entry
+stands for (`count`), the physical pole count of one connector (`poleCount`), and the
+number of independent signal circuits on that connector (`signal.channels`). A standard
+pin map can be named with `port.pinout` (see `schema/v0.1/pinouts.json`); `poles` on the
+port overrides it. See the spec (§6.1–§6.2) for the model, including RS-232, a
+multi-circuit GPIO block, and eight separate GPIO connections.
 
 ```jsonc
 {

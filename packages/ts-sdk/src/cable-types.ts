@@ -38,7 +38,7 @@ export type SignalVideo = {
    */
   direction?: "input" | "output" | "bidirectional";
   /**
-   * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+   * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
    */
   channels?: number;
   /**
@@ -96,7 +96,7 @@ export type SignalAudio = {
    */
   direction?: "input" | "output" | "bidirectional";
   /**
-   * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+   * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
    */
   channels?: number;
   /**
@@ -172,7 +172,7 @@ export type SignalControl = {
    */
   direction?: "input" | "output" | "bidirectional";
   /**
-   * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+   * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
    */
   channels?: number;
   /**
@@ -213,7 +213,7 @@ export type SignalNetwork = {
    */
   direction?: "input" | "output" | "bidirectional";
   /**
-   * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+   * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
    */
   channels?: number;
   vlanCapable?: boolean;
@@ -244,7 +244,7 @@ export type SignalData = {
    */
   direction?: "input" | "output" | "bidirectional";
   /**
-   * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+   * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
    */
   channels?: number;
   rateGbps?: number;
@@ -269,7 +269,7 @@ export type SignalPower = {
    */
   direction?: "input" | "output" | "bidirectional";
   /**
-   * Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.
+   * Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.
    */
   channels?: number;
   /**

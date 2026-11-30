@@ -323,7 +323,7 @@ const deviceSchema = {
         },
         "poles": {
           "type": "array",
-          "description": "Optional pole-to-function map for pin-level detail (e.g. Phoenix RS-232 pinout).",
+          "description": "Optional pole-to-function map for pin-level detail (e.g. Phoenix RS-232 pinout). When present, this is the pin map: it fully overrides port.pinout.",
           "items": {
             "type": "object",
             "required": [
@@ -347,6 +347,10 @@ const deviceSchema = {
             },
             "additionalProperties": false
           }
+        },
+        "pinout": {
+          "$ref": "#/$defs/pinoutId",
+          "description": "Id of a standard pinout in schema/v0.1/pinouts.json. Resolving it yields the same shape as poles[]. Ignored when poles[] is present. If poleCount is also set, it must equal the template length."
         },
         "link": {
           "$ref": "#/$defs/link"
@@ -410,7 +414,153 @@ const deviceSchema = {
               "connectorOther"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "balanced-audio-3"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "balanced-audio-5"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "unbalanced-audio-2"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "rs232-3"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "rs232-5"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "relay-2"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pinout": {
+                "const": "relay-3"
+              }
+            },
+            "required": [
+              "pinout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "poleCount": {
+                "const": 3
+              }
+            }
+          }
         }
+      ]
+    },
+    "pinoutId": {
+      "type": "string",
+      "description": "Id of a standard pinout in the v0.1 library (schema/v0.1/pinouts.json). Resolving an id yields the same shape as poles[]. Unknown ids are invalid; a non-standard map is written with poles[] and pinout omitted. The connector enum is unchanged: pole count and pin function live here, not as PHX2/PHX3/PHX5 jack types.",
+      "enum": [
+        "balanced-audio-3",
+        "balanced-audio-5",
+        "unbalanced-audio-2",
+        "rs232-3",
+        "rs232-5",
+        "relay-2",
+        "relay-3"
       ]
     },
     "connector": {
@@ -629,7 +779,7 @@ const deviceSchema = {
     },
     "channels": {
       "type": "integer",
-      "description": "Number of independent, separately-routable circuits of this flow carried by the port (default 1). A 3-pole RS-232 connector has channels=1; an 8-pole GPIO block has channels=8.",
+      "description": "Number of independent, separately-routable circuits of this flow carried by one connector (default 1). A 3-pole RS-232 connector has channels=1. Eight circuits on one GPIO block have channels=8. Eight separate GPIO jacks use port.count=8 and leave channels at 1. channels is not a pin map.",
       "minimum": 1,
       "default": 1
     },
