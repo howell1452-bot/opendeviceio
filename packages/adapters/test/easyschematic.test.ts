@@ -326,10 +326,14 @@ describe("EasySchematic adapter — specific mappings", () => {
     expect(template.poeDrawW).toBe(25);
   });
 
-  it("gpio channelCount carried (channels=8)", () => {
+  it("gpio is eight connectors, not one jack with channelCount 8", () => {
     const { template } = runEs("generic-dsp-8gpio.odio");
-    const gpio = template.ports.find((p) => p.signalType === "gpio");
-    expect(gpio?.channelCount).toBe(8);
+    const gpios = template.ports.filter((p) => p.signalType === "gpio");
+    expect(gpios).toHaveLength(8);
+    expect(gpios.map((p) => p.label)).toEqual(
+      Array.from({ length: 8 }, (_, i) => `GPIO ${i + 1}`)
+    );
+    expect(gpios.every((p) => p.channelCount === undefined)).toBe(true);
   });
 });
 

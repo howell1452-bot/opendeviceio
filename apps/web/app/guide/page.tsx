@@ -106,16 +106,25 @@ export default function GuidePage() {
             </li>
           </ul>
           <p>
-            The canonical worked example of that last point: a 3-pole Phoenix RS-232
-            port is one connector with one control circuit, whereas an 8-pole Phoenix
-            GPIO header is one connector carrying eight independent control circuits
-            (<code>channels: 8</code>).
+            Three numbers stay distinct. <code>count</code> is how many identical
+            connectors the entry stands for. <code>poleCount</code> is how many pins
+            one of those connectors has. <code>signal.channels</code> is how many
+            circuits of one flow that connector carries. A 3-pole Phoenix RS-232 port
+            is one connector with one control circuit. An 8-circuit GPIO header can
+            still be one connector (<code>channels: 8</code>). Eight separate GPIO
+            jacks are <code>count: 8</code> with channels left at 1 — that is how{" "}
+            <code>examples/generic-dsp-8gpio.odio</code> models GPIO. A named{" "}
+            <code>pinout</code> (for example <code>balanced-audio-3</code> or{" "}
+            <code>rs232-3</code>) supplies a standard pin map; <code>poles</code>{" "}
+            overrides it.
           </p>
 
           <h2 id="worked">A worked example</h2>
           <p>
-            An HDMI input that carries video and embedded audio, plus a phoenix GPIO
-            header showing the pole-count-vs-channels distinction:
+            An HDMI input that carries video and embedded audio, plus one phoenix GPIO
+            block (<code>poleCount</code> 8, <code>channels</code> 8). That
+            single-block pattern is valid. It is not the DSP example, which uses{" "}
+            <code>count: 8</code> for eight separate GPIO connections.
           </p>
           <CodeBlock language="ports">{`"ports": [
   {

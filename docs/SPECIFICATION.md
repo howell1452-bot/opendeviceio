@@ -4,7 +4,9 @@
 **Canonical schemas:** [`schema/v0.1/device.schema.json`](../schema/v0.1/device.schema.json)
 (`$id`: `https://opendeviceio.org/schema/v0.1/device.schema.json`),
 [`schema/v0.1/bundle.schema.json`](../schema/v0.1/bundle.schema.json),
-[`schema/v0.1/cable.schema.json`](../schema/v0.1/cable.schema.json)
+[`schema/v0.1/cable.schema.json`](../schema/v0.1/cable.schema.json).
+**Pinout library** (vocabulary, not a document schema):
+[`schema/v0.1/pinouts.json`](../schema/v0.1/pinouts.json) (`pinoutVersion` `0.1.0`).
 
 This document is the human-readable, normative specification of the OpenDeviceIO
 (ODIO) format, version 0.1. It is written **from** the canonical JSON Schema, which is
@@ -219,7 +221,8 @@ very different links.
 | `connectorOther` | string | cond. | Free-text connector name. **REQUIRED when `connector` is `"other"`** (schema `if/then`). |
 | `count` | integer ≥ 1 | MAY | Number of **identical, separately addressable** connectors collapsed into this entry. Default 1. |
 | `poleCount` | integer ≥ 1 | MAY | Physical poles/pins on a terminal-block-style connector. See §6.2. |
-| `poles` | array | MAY | Optional pole-to-function map (pin-level detail). See §6.1.1. |
+| `poles` | array | MAY | Pole-to-function map (pin-level detail). When present, the pin map. See §6.1.1. |
+| `pinout` | string | MAY | Id of a standard pinout from the library (§6.1.2). Ignored when `poles` is present. |
 | `link` | object | MAY | The physical link layer (§8). |
 | `signals` | array of `signal` | MUST | One or more concurrent logical flows. `minItems: 1`. See §6.3. |
 | `location` | object | MAY | Layout hint for rendering: `face` (`front`/`rear`/`top`/`bottom`/`left`/`right`), `group` (string), `order` (integer ≥ 0). |
@@ -241,52 +244,126 @@ Each `poles` entry is an object, **required** `pole`; `additionalProperties: fal
 | `function` | string | e.g. `tx`, `rx`, `gnd`, `audio-l+`, `gpio-1`. |
 | `label` | string | |
 
-### 6.2 `poleCount` vs. `signal.channels` (worked example)
+A present `poles` array — including an empty one — **is** the pin map. It fully
+overrides `pinout`. It is not merged with the template. Validators **MAY** emit a
+warning when both are set; the document remains conformant. Tools that need a pin
+map **MUST** use `poles` in that case.
 
-These two numbers answer different questions and **MUST NOT** be conflated:
+#### 6.1.2 `pinout` and the pinout library
 
-- **`port.poleCount`** = how many *physical poles/pins* the connector has.
+`pinout` names a template in [`schema/v0.1/pinouts.json`](../schema/v0.1/pinouts.json)
+(`pinoutVersion` `0.1.0`). The value **MUST** be one of the ids in that library
+(schema enum). An unknown id is a validation **error**. There is no `"other"` escape:
+a pin map the library does not contain is written with `poles` and `pinout` omitted.
+
+Resolving a known id yields the same shape as `poles` (`pole`, `function`, `label`),
+so consumers have one code path. Resolution order:
+
+1. If `poles` is present, that array is the pin map (`pinout` is not applied).
+2. Otherwise, if `pinout` names a library id, the template's poles are the pin map.
+3. Otherwise there is **no** pin map.
+
+v0.1 does **not** infer a pinout from `connector`, `poleCount`, `balanced`, or
+`transport`. A port with `transport: rs-232` and `poleCount: 3` but neither `pinout`
+nor `poles` has no pin map. GPIO headers are not in the library (they are
+device-specific: 8+GND, 8+GND+5V, 8×8 on 16 pins, and so on). GPIO gains a pin map
+only when the record has `poles`, or a future library id an author sets explicitly.
+
+When `pinout` and `poleCount` are both set, `poleCount` **MUST** equal the template
+length. A mismatch is a validation **error**. `poleCount` may be omitted; the
+template length is then the pin count.
+
+The jack stays a connector vocabulary value (`euroblock-3.5mm`, `phoenix`, …).
+Pole count and pin function are **not** connector types. The library does not add
+PHX2 / PHX3 / PHX5 to the connector enum.
+
+Starter ids (stable once shipped; pole order does not change):
+
+| Id | Poles (labels, in order) | Meaning |
+|----|--------------------------|---------|
+| `balanced-audio-3` | `+` `−` `G` | Mono balanced audio. |
+| `balanced-audio-5` | `L+` `L−` `G` `R+` `R−` | Stereo balanced audio. |
+| `unbalanced-audio-2` | `+` `−` | Unbalanced audio. |
+| `rs232-3` | `TX` `RX` `GND` | Three-pole RS-232. |
+| `rs232-5` | `TX` `RX` `GND` `RTS` `CTS` | Five-pole RS-232. Captive-screw COM order (transmit, receive, ground, then handshake), as commonly silkscreened on control-processor COM blocks such as Crestron 5-pin 3.5 mm COM. Not the DB-9 assignment. |
+| `relay-2` | `NO` `COM` | Normally-open relay. |
+| `relay-3` | `NO` `NC` `COM` | Changeover relay. |
+
+Labels in the library file use an ASCII hyphen where the table shows a minus sign,
+so the same tokens survive text sanitising in drawing tools. Functions are
+`audio+` / `audio-` / `gnd`, `audio-l+` / `audio-l-` / `audio-r+` / `audio-r-`,
+`tx` / `rx` / `gnd` / `rts` / `cts`, and `no` / `nc` / `com`.
+
+```json
+{
+  "id": "com", "label": "COM", "direction": "bidirectional",
+  "connector": "euroblock-3.5mm", "pinout": "rs232-5",
+  "signals": [{ "domain": "control", "transport": "rs-232" }]
+}
+```
+
+### 6.2 `count` vs. `poleCount` vs. `signal.channels`
+
+These three numbers answer different questions and **MUST NOT** be conflated:
+
+- **`port.count`** = how many *identical, separately addressable connectors* this
+  entry stands for (default 1).
+- **`port.poleCount`** = how many *physical poles/pins* one of those connectors has.
 - **`signal.channels`** = how many *independent, separately-routable circuits of one
-  flow* the port carries (§6.4).
+  flow* one connector carries (§6.4). Default 1.
 
-> **Worked example — RS-232 vs. 8× GPIO on the same physical connector style.**
+A bare `channels` count is **not** a pin map, and neither is a bare `poleCount`.
+Drawing tools that expand a connector into per-pin rows do so only from `poles` or
+from a resolved `pinout` (§6.1.2).
+
+> **Worked example — one circuit on three poles, and eight circuits on one block.**
 >
 > A **3-pole Phoenix/Euroblock carrying RS-232** has `poleCount: 3` (TX, RX, GND) but
-> carries a single logical control circuit, so the control flow has `channels: 1`:
+> carries a single logical control circuit, so the control flow has `channels: 1`.
+> Naming `pinout: "rs232-3"` is the same pin map as writing those three poles, and
+> `poleCount: 3` matches the template length:
 >
 > ```json
 > {
 >   "id": "rs232", "label": "RS-232", "direction": "bidirectional",
->   "connector": "phoenix", "poleCount": 3,
->   "poles": [
->     { "pole": 1, "function": "tx" },
->     { "pole": 2, "function": "rx" },
->     { "pole": 3, "function": "gnd" }
->   ],
+>   "connector": "phoenix", "poleCount": 3, "pinout": "rs232-3",
 >   "signals": [{ "domain": "control", "transport": "rs-232", "channels": 1 }]
 > }
 > ```
 >
-> An **8-circuit GPIO block** might be a single 10-pole terminal block (8 GPIO + a
-> reference + a +5 V pin). Here `poleCount: 10`, but there are **8** independent control
-> circuits, so the control flow has `channels: 8` — and the +5 V pin is a *separate
-> power flow* on the same connector:
+> **Eight circuits on one terminal block** is a different physical object from eight
+> jacks. Control processors such as the Crestron CP4 port `I/O 1–8` are one
+> detachable block: `poleCount` is the pin count of that block (9 on that port: eight
+> Versiport circuits referenced to ground) and the control flow has `channels: 8`.
+> `count` stays 1. There is no GPIO pinout in the v0.1 library, and without `poles`
+> there is no per-pin map — a tool must not invent `GPIO 1`…`GPIO 8` from `channels`
+> alone:
+>
+> ```json
+> {
+>   "id": "io", "label": "I/O 1-8", "direction": "bidirectional",
+>   "connector": "euroblock-3.5mm", "poleCount": 9,
+>   "signals": [{ "domain": "control", "transport": "gpio", "channels": 8 }]
+> }
+> ```
+>
+> **Eight separate GPIO connections** use `count`, not `channels`. Each entry is its
+> own connector; `channels` stays at the default of 1, and `poleCount` is set only
+> when the pins of each jack are known. `examples/generic-dsp-8gpio.odio` models
+> its GPIO this way (`count: 8`). That file is **not** a 10-pole block:
 >
 > ```json
 > {
 >   "id": "gpio", "label": "GPIO", "direction": "bidirectional",
->   "connector": "euroblock-3.5mm", "poleCount": 10,
->   "signals": [
->     { "domain": "control", "transport": "gpio", "channels": 8 },
->     { "domain": "power", "transport": "dc", "role": "source",
->       "nominalVoltage": 5, "maxWatts": 2.5 }
->   ]
+>   "connector": "euroblock-3.5mm", "count": 8,
+>   "signals": [{ "domain": "control", "transport": "gpio" }]
 > }
 > ```
->
-> A tool may therefore draw up to 8 separate GPIO connections from one connector. ODIO
-> reports the facts (`poleCount`, `channels`); the consuming tool decides how to group or
-> render them.
+
+The analog inputs on that same DSP example are the other half of the distinction:
+`count: 12` identical 3-pole euroblocks (`poleCount: 3`) and one balanced audio
+circuit each (`channels` omitted). Twelve connectors, not twelve pins on one block,
+and not a pin map until an author adds `poles` or `pinout: "balanced-audio-3"`.
 
 ### 6.3 `signals` and the `signal` object
 
@@ -1008,8 +1085,11 @@ spec-sheet table, `table-html` for a self-contained viewable page).
 - **PATCH** releases make editorial or non-normative clarifications that do not change
   what validates.
 - **MINOR** releases are additive and backward-compatible: new **optional** fields and
-  new **vocabulary entries** (connectors, transports, link types, standards categories).
-  A document valid under `X.Y` MUST remain valid under `X.(Y+1)`.
+  new **vocabulary entries** (connectors, transports, link types, standards categories,
+  pinout ids). A document valid under `X.Y` MUST remain valid under `X.(Y+1)`.
+  Adding a pinout id does not change the pole order or meaning of an existing id.
+  An unknown `port.pinout` is invalid (no `"other"` escape); a map the library does
+  not yet contain is authored with `poles` and `pinout` omitted.
 - **MAJOR** releases MAY change required fields or semantics in a backward-incompatible
   way.
 - The **`$schema` URL is versioned by MAJOR.MINOR** (`/schema/v0.1/…`). Consumers SHOULD
@@ -1033,8 +1113,10 @@ examples live in `examples/bundles/` so the device conformance corpus (§1.3) is
 The repository's `examples/` directory contains complete, conformant documents that
 exercise the model end to end, including:
 
-- `examples/generic-dsp-8gpio.odio` — the `poleCount`/`channels` distinction and
-  audio-over-IP flows on one RJ45.
+- `examples/generic-dsp-8gpio.odio` — `count` (eight separate GPIO connections)
+  versus `poleCount` on the analog euroblocks, plus audio-over-IP flows on one RJ45.
+  The single-block `poleCount` / `channels` pattern is the worked example in §6.2,
+  not this file.
 - `examples/av-processor-crosscutting.odio` — multiple cross-cutting flows on single
   ports.
 - `examples/extron-dtp2-t-211.odio`, `examples/netgear-m4250-poe.odio` — real
