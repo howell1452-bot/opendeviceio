@@ -53,13 +53,15 @@ describe("DrawProgram field-name contract", () => {
   const props = csharpProperties(readFileSync(drawProgramCs, "utf8"));
   const ts = readFileSync(drawopsTs, "utf8");
   const tsFields = {
-    document: fieldNames(sliceBetween(ts, "export interface DocumentPrograms", "function fileSlug")),
-    program: fieldNames(sliceBetween(ts, "export interface DrawProgram", "export function textWidth")),
-    op: fieldNames(sliceBetween(ts, "export type DrawOp =", "export interface DrawProgram"))
+    document: fieldNames(sliceBetween(ts, "export interface DocumentPrograms", "export function buildDeviceProgramPair")),
+    program: fieldNames(sliceBetween(ts, "export interface DrawProgram {", "export function textWidth")),
+    op: fieldNames(sliceBetween(ts, "export type DrawOp =", "export interface DrawProgramIdentity"))
   };
 
   it("TypeScript DrawProgram field names match DrawProgram.cs JsonProperty names", () => {
-    expect(props.DocumentPrograms).toEqual(new Set(["programs", "cables", "warnings", "fileBase"]));
+    expect(props.DocumentPrograms).toEqual(
+      new Set(["programs", "expandedPrograms", "hasExpandablePins", "cables", "warnings", "fileBase"])
+    );
     expect(tsFields.document).toEqual(props.DocumentPrograms);
     expect(tsFields.program).toEqual(props.DrawProgram);
     expect(tsFields.op).toEqual(props.DrawOp);

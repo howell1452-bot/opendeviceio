@@ -2,15 +2,29 @@
 
 import { useMemo, useState } from "react";
 import { SubmitToRegistry, type SubmitOrg } from "@/components/SubmitToRegistry";
-import { deviceSchema, normalizeManufacturer, validate } from "@opendeviceio/sdk";
+import { deviceSchema, getPinout, listPinouts, normalizeManufacturer, validate } from "@opendeviceio/sdk";
 import { buildIoTable, renderTableSvg, renderTableHtml } from "@opendeviceio/adapters";
+import {
+  buildDoc,
+  polesOverridePinout,
+  slugId,
+  type ConsumptionForm,
+  type PoleForm,
+  type PortForm,
+  type PowerInputForm,
+  type SignalForm
+} from "./build-doc";
 
-// Form-based ODIO authoring: fill in identity, ports, and power; get a validated
-// .odio file plus a live I/O-table preview — no hand-editing, nothing uploaded.
+// Form-based authoring for a new .odio file (JSON syntax): identity, ports
+// (count, channels, pole count, pinout, pin labels), and power. Live SDK
+// validation and the I/O-table preview. Editing an existing registry document
+// stays in OdioEditor so fields this form does not model are not dropped.
 
 const DOMAINS = ["video", "audio", "control", "network", "data", "power"] as const;
 const DIRECTIONS = ["input", "output", "bidirectional"] as const;
 const POWER_TYPES = ["ac", "dc", "poe", "usb-pd"] as const;
+const FACES = ["", "front", "rear", "top", "bottom", "left", "right"] as const;
+const PINOUTS = listPinouts();
 
 const CONNECTORS: string[] = (() => {
   try {
@@ -21,38 +35,12 @@ const CONNECTORS: string[] = (() => {
   }
 })();
 
-function slugId(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/\+/g, "-plus")
-    .replace(/[^a-z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/^([^a-z0-9])/, "p$1") || "x";
-}
-
-interface SignalForm {
-  domain: string;
-  transport: string;
-}
-interface PortForm {
-  key: number;
-  label: string;
-  direction: string;
-  connector: string;
-  connectorOther: string;
-  count: number;
-  signals: SignalForm[];
-}
-interface PowerForm {
-  key: number;
-  type: string;
-  voltageRange: string;
-  nominalVoltage: string;
-  standard: string;
-}
-
 let nextKey = 1;
 const k = () => nextKey++;
+
+function blankSignal(domain = "video"): SignalForm {
+  return { domain, transport: "", channels: "", direction: "", balanced: false };
+}
 
 function newPort(): PortForm {
   return {
@@ -62,63 +50,24 @@ function newPort(): PortForm {
     connector: "hdmi-type-a",
     connectorOther: "",
     count: 1,
-    signals: [{ domain: "video", transport: "" }]
+    poleCount: "",
+    pinout: "",
+    poles: [],
+    notes: "",
+    locationFace: "",
+    locationGroup: "",
+    signals: [blankSignal()]
   };
 }
 
-/** Build the ODIO document object from the form state (omitting empty fields). */
-function buildDoc(
-  device: { manufacturer: string; model: string; category: string; productLine: string; sku: string },
-  ports: PortForm[],
-  power: PowerForm[]
-): Record<string, unknown> {
-  const usedIds = new Set<string>();
-  const builtPorts = ports.map((p) => {
-    let id = slugId(p.label || p.connector);
-    while (usedIds.has(id)) id = `${id}-2`;
-    usedIds.add(id);
-    const port: Record<string, unknown> = {
-      id,
-      direction: p.direction,
-      connector: p.connector,
-      signals: p.signals.map((s) => {
-        const sig: Record<string, unknown> = { domain: s.domain };
-        if (s.transport.trim()) sig.transport = s.transport.trim();
-        return sig;
-      })
-    };
-    if (p.label.trim()) port.label = p.label.trim();
-    if (p.connector === "other" && p.connectorOther.trim()) port.connectorOther = p.connectorOther.trim();
-    if (p.count > 1) port.count = p.count;
-    return port;
-  });
-
-  const inputs = power
-    .map((pw) => {
-      const inp: Record<string, unknown> = { type: pw.type };
-      if (pw.voltageRange.trim()) inp.voltageRange = pw.voltageRange.trim();
-      if (pw.nominalVoltage.trim() && !Number.isNaN(Number(pw.nominalVoltage)))
-        inp.nominalVoltage = Number(pw.nominalVoltage);
-      if (pw.standard.trim()) inp.standard = pw.standard.trim();
-      return inp;
-    });
-
-  const doc: Record<string, unknown> = {
-    $schema: "https://opendeviceio.org/schema/v0.1/device.schema.json",
-    odioVersion: "0.1.0",
-    id: `${slugId(device.manufacturer || "mfr")}/${slugId(device.model || "model")}`,
-    device: {
-      manufacturer: device.manufacturer,
-      model: device.model,
-      ...(device.category.trim() ? { category: device.category.trim() } : {}),
-      ...(device.productLine.trim() ? { productLine: device.productLine.trim() } : {}),
-      ...(device.sku.trim() ? { sku: device.sku.trim() } : {})
-    },
-    ports: builtPorts,
-    ...(inputs.length ? { power: { inputs } } : {}),
-    provenance: { generator: "opendeviceio.org/author", method: "manual" }
-  };
-  return doc;
+function polesFromPinout(id: string): PoleForm[] {
+  const entry = getPinout(id);
+  if (!entry) return [];
+  return entry.poles.map((pole) => ({
+    pole: String(pole.pole),
+    function: pole.function,
+    label: pole.label
+  }));
 }
 
 function download(name: string, text: string, type: string) {
@@ -136,6 +85,8 @@ function download(name: string, text: string, type: string) {
 const inputCls =
   "w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500";
 const labelCls = "block text-xs font-medium text-slate-500";
+
+const emptyConsumption: ConsumptionForm = { typical: "", max: "", standby: "", redundant: false };
 
 export function OdioAuthor({
   signedIn = false,
@@ -155,16 +106,19 @@ export function OdioAuthor({
     sku: ""
   });
   const [ports, setPorts] = useState<PortForm[]>([newPort()]);
-  const [power, setPower] = useState<PowerForm[]>([]);
+  const [power, setPower] = useState<PowerInputForm[]>([]);
+  const [consumption, setConsumption] = useState<ConsumptionForm>(emptyConsumption);
   const [publishState, setPublishState] = useState<{ status: "idle" | "busy" | "ok" | "error"; message?: string }>({ status: "idle" });
 
-  const { doc, errors, svg, json } = useMemo(() => {
-    const d = buildDoc(device, ports, power);
+  const { doc, errors, warnings, svg, json } = useMemo(() => {
+    const d = buildDoc(device, ports, power, consumption);
     const json = JSON.stringify(d, null, 2);
     let errors: string[] = [];
+    let warnings: string[] = [];
     try {
       const res = validate(d as never);
       errors = res.valid ? [] : res.errors.map((e) => `${e.path || "(root)"}: ${e.message}`);
+      warnings = res.warnings.map((w) => `${w.path || "(root)"}: ${w.message}`);
     } catch (e) {
       errors = [e instanceof Error ? e.message : String(e)];
     }
@@ -176,8 +130,8 @@ export function OdioAuthor({
         svg = null;
       }
     }
-    return { doc: d, errors, svg, json };
-  }, [device, ports, power]);
+    return { doc: d, errors, warnings, svg, json };
+  }, [device, ports, power, consumption]);
 
   const setPort = (i: number, patch: Partial<PortForm>) =>
     setPorts((ps) => ps.map((p, j) => (j === i ? { ...p, ...patch } : p)));
@@ -187,6 +141,25 @@ export function OdioAuthor({
         j === pi ? { ...p, signals: p.signals.map((s, x) => (x === si ? { ...s, ...patch } : s)) } : p
       )
     );
+  const setPole = (pi: number, ri: number, patch: Partial<PoleForm>) =>
+    setPorts((ps) =>
+      ps.map((p, j) =>
+        j === pi ? { ...p, poles: p.poles.map((row, x) => (x === ri ? { ...row, ...patch } : row)) } : p
+      )
+    );
+
+  const choosePinout = (i: number, pinout: string) => {
+    if (!pinout) {
+      setPort(i, { pinout: "" });
+      return;
+    }
+    const entry = getPinout(pinout);
+    setPort(i, {
+      pinout,
+      poleCount: entry ? String(entry.poles.length) : "",
+      poles: polesFromPinout(pinout)
+    });
+  };
 
   const fileBase = slugId(`${device.manufacturer || "device"}-${device.model || ""}`);
 
@@ -230,16 +203,18 @@ export function OdioAuthor({
           <h2 className="text-lg font-semibold text-slate-900">Identity</h2>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div>
-              <label className={labelCls}>Manufacturer *</label>
+              <label className={labelCls} htmlFor="author-manufacturer">Manufacturer *</label>
               <input
+                id="author-manufacturer"
                 className={inputCls}
                 value={device.manufacturer}
                 onChange={(e) => setDevice({ ...device, manufacturer: e.target.value })}
               />
             </div>
             <div>
-              <label className={labelCls}>Model *</label>
+              <label className={labelCls} htmlFor="author-model">Model *</label>
               <input
+                id="author-model"
                 className={inputCls}
                 value={device.model}
                 onChange={(e) => setDevice({ ...device, model: e.target.value })}
@@ -277,6 +252,7 @@ export function OdioAuthor({
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-slate-900">Ports</h2>
             <button
+              type="button"
               onClick={() => setPorts((ps) => [...ps, newPort()])}
               className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700"
             >
@@ -284,126 +260,304 @@ export function OdioAuthor({
             </button>
           </div>
           <div className="mt-3 space-y-4">
-            {ports.map((p, i) => (
-              <div key={p.key} className="rounded-lg border border-slate-200 bg-white p-3">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="col-span-2">
-                    <label className={labelCls}>Label</label>
-                    <input
-                      className={inputCls}
-                      placeholder="HDMI IN 1"
-                      value={p.label}
-                      onChange={(e) => setPort(i, { label: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Direction</label>
-                    <select
-                      className={inputCls}
-                      value={p.direction}
-                      onChange={(e) => setPort(i, { direction: e.target.value })}
-                    >
-                      {DIRECTIONS.map((d) => (
-                        <option key={d} value={d}>
-                          {d}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelCls}>Count</label>
-                    <input
-                      type="number"
-                      min={1}
-                      className={inputCls}
-                      value={p.count}
-                      onChange={(e) => setPort(i, { count: Math.max(1, Number(e.target.value) || 1) })}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <label className={labelCls}>Connector</label>
-                    <select
-                      className={inputCls}
-                      value={p.connector}
-                      onChange={(e) => setPort(i, { connector: e.target.value })}
-                    >
-                      {CONNECTORS.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  {p.connector === "other" ? (
+            {ports.map((p, i) => {
+              const overrides = polesOverridePinout(p);
+              return (
+                <div key={p.key} className="rounded-lg border border-slate-200 bg-white p-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <div className="col-span-2">
-                      <label className={labelCls}>Connector name (other)</label>
+                      <label className={labelCls} htmlFor={`port-${p.key}-label`}>Label</label>
                       <input
+                        id={`port-${p.key}-label`}
                         className={inputCls}
-                        value={p.connectorOther}
-                        onChange={(e) => setPort(i, { connectorOther: e.target.value })}
+                        placeholder="HDMI IN 1"
+                        value={p.label}
+                        onChange={(e) => setPort(i, { label: e.target.value })}
                       />
                     </div>
-                  ) : null}
-                </div>
-
-                <div className="mt-3">
-                  <div className="flex items-center justify-between">
-                    <label className={labelCls}>Signals</label>
-                    <button
-                      onClick={() =>
-                        setPort(i, { signals: [...p.signals, { domain: "control", transport: "" }] })
-                      }
-                      className="text-xs font-medium text-brand-700 hover:text-brand-900"
-                    >
-                      + signal
-                    </button>
-                  </div>
-                  <div className="mt-1 space-y-2">
-                    {p.signals.map((s, si) => (
-                      <div key={si} className="flex gap-2">
-                        <select
-                          className={inputCls}
-                          value={s.domain}
-                          onChange={(e) => setSignal(i, si, { domain: e.target.value })}
-                        >
-                          {DOMAINS.map((d) => (
-                            <option key={d} value={d}>
-                              {d}
-                            </option>
-                          ))}
-                        </select>
+                    <div>
+                      <label className={labelCls} htmlFor={`port-${p.key}-direction`}>Direction</label>
+                      <select
+                        id={`port-${p.key}-direction`}
+                        className={inputCls}
+                        value={p.direction}
+                        onChange={(e) => setPort(i, { direction: e.target.value })}
+                      >
+                        {DIRECTIONS.map((d) => (
+                          <option key={d} value={d}>
+                            {d}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor={`port-${p.key}-count`}>Identical connectors</label>
+                      <input
+                        id={`port-${p.key}-count`}
+                        type="number"
+                        min={1}
+                        className={inputCls}
+                        value={p.count}
+                        onChange={(e) => setPort(i, { count: Math.max(1, Number(e.target.value) || 1) })}
+                      />
+                      <p className="mt-1 text-[11px] text-slate-400">How many identical jacks. Not pin count, not channels.</p>
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor={`port-${p.key}-poleCount`}>Pole count</label>
+                      <input
+                        id={`port-${p.key}-poleCount`}
+                        type="number"
+                        min={1}
+                        className={inputCls}
+                        placeholder="pins on one jack"
+                        value={p.poleCount}
+                        onChange={(e) => setPort(i, { poleCount: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor={`port-${p.key}-pinout`}>Pinout</label>
+                      <select
+                        id={`port-${p.key}-pinout`}
+                        className={inputCls}
+                        value={p.pinout}
+                        onChange={(e) => choosePinout(i, e.target.value)}
+                      >
+                        <option value="">none</option>
+                        {PINOUTS.map((entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {entry.id}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="col-span-2">
+                      <label className={labelCls} htmlFor={`port-${p.key}-connector`}>Connector</label>
+                      <select
+                        id={`port-${p.key}-connector`}
+                        className={inputCls}
+                        value={p.connector}
+                        onChange={(e) => setPort(i, { connector: e.target.value })}
+                      >
+                        {CONNECTORS.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {p.connector === "other" ? (
+                      <div className="col-span-2">
+                        <label className={labelCls}>Connector name (other)</label>
                         <input
                           className={inputCls}
-                          placeholder="transport (e.g. hdmi, dante)"
-                          value={s.transport}
-                          onChange={(e) => setSignal(i, si, { transport: e.target.value })}
+                          value={p.connectorOther}
+                          onChange={(e) => setPort(i, { connectorOther: e.target.value })}
                         />
-                        {p.signals.length > 1 ? (
+                      </div>
+                    ) : null}
+                    <div>
+                      <label className={labelCls} htmlFor={`port-${p.key}-face`}>Face</label>
+                      <select
+                        id={`port-${p.key}-face`}
+                        className={inputCls}
+                        value={p.locationFace}
+                        onChange={(e) => setPort(i, { locationFace: e.target.value })}
+                      >
+                        {FACES.map((face) => (
+                          <option key={face || "unset"} value={face}>
+                            {face || "unspecified"}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor={`port-${p.key}-group`}>Location group</label>
+                      <input
+                        id={`port-${p.key}-group`}
+                        className={inputCls}
+                        placeholder="inputs"
+                        value={p.locationGroup}
+                        onChange={(e) => setPort(i, { locationGroup: e.target.value })}
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <label className={labelCls} htmlFor={`port-${p.key}-notes`}>Notes</label>
+                      <input
+                        id={`port-${p.key}-notes`}
+                        className={inputCls}
+                        value={p.notes}
+                        onChange={(e) => setPort(i, { notes: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-3">
+                    <div className="flex items-center justify-between">
+                      <span className={labelCls}>Pins</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPort(i, {
+                            poles: [
+                              ...p.poles,
+                              { pole: String(p.poles.length + 1), function: "", label: "" }
+                            ]
+                          })
+                        }
+                        className="text-xs font-medium text-brand-700 hover:text-brand-900"
+                      >
+                        + pin
+                      </button>
+                    </div>
+                    {p.pinout && overrides ? (
+                      <p className="mt-1 text-xs text-amber-700">
+                        These pins override <code className="font-mono">{p.pinout}</code>. The template is not applied.
+                      </p>
+                    ) : null}
+                    {p.pinout && !overrides && p.poles.length > 0 ? (
+                      <p className="mt-1 text-xs text-slate-500">
+                        Matches <code className="font-mono">{p.pinout}</code>. Edit a pin to override the template.
+                        Clearing the pinout keeps these rows.
+                      </p>
+                    ) : null}
+                    <div className="mt-1 space-y-2">
+                      {p.poles.map((row, ri) => (
+                        <div key={ri} className="grid grid-cols-[4rem_1fr_1fr_auto] gap-2">
+                          <input
+                            aria-label={`Pole ${ri + 1} number`}
+                            className={inputCls}
+                            value={row.pole}
+                            onChange={(e) => setPole(i, ri, { pole: e.target.value })}
+                          />
+                          <input
+                            aria-label={`Pole ${ri + 1} function`}
+                            className={inputCls}
+                            placeholder="function"
+                            value={row.function}
+                            onChange={(e) => setPole(i, ri, { function: e.target.value })}
+                          />
+                          <input
+                            aria-label={`Pole ${ri + 1} label`}
+                            className={inputCls}
+                            placeholder="label"
+                            value={row.label}
+                            onChange={(e) => setPole(i, ri, { label: e.target.value })}
+                          />
                           <button
-                            onClick={() =>
-                              setPort(i, { signals: p.signals.filter((_, x) => x !== si) })
-                            }
-                            className="shrink-0 px-2 text-slate-400 hover:text-red-600"
-                            aria-label="remove signal"
+                            type="button"
+                            aria-label={`Remove pin ${ri + 1}`}
+                            onClick={() => setPort(i, { poles: p.poles.filter((_, x) => x !== ri) })}
+                            className="px-2 text-slate-400 hover:text-red-600"
                           >
                             ×
                           </button>
-                        ) : null}
-                      </div>
-                    ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-3">
+                    <div className="flex items-center justify-between">
+                      <span className={labelCls}>Signals</span>
+                      <button
+                        type="button"
+                        onClick={() => setPort(i, { signals: [...p.signals, blankSignal("control")] })}
+                        className="text-xs font-medium text-brand-700 hover:text-brand-900"
+                      >
+                        + signal
+                      </button>
+                    </div>
+                    <div className="mt-1 space-y-2">
+                      {p.signals.map((s, si) => (
+                        <div key={si} className="rounded-md border border-slate-100 p-2">
+                          <div className="flex gap-2">
+                            <select
+                              aria-label={`Signal ${si + 1} domain`}
+                              className={inputCls}
+                              value={s.domain}
+                              onChange={(e) => setSignal(i, si, { domain: e.target.value })}
+                            >
+                              {DOMAINS.map((d) => (
+                                <option key={d} value={d}>
+                                  {d}
+                                </option>
+                              ))}
+                            </select>
+                            <input
+                              aria-label={`Signal ${si + 1} transport`}
+                              className={inputCls}
+                              placeholder="transport (e.g. hdmi, dante)"
+                              value={s.transport}
+                              onChange={(e) => setSignal(i, si, { transport: e.target.value })}
+                            />
+                            {p.signals.length > 1 ? (
+                              <button
+                                type="button"
+                                onClick={() => setPort(i, { signals: p.signals.filter((_, x) => x !== si) })}
+                                className="shrink-0 px-2 text-slate-400 hover:text-red-600"
+                                aria-label="remove signal"
+                              >
+                                ×
+                              </button>
+                            ) : null}
+                          </div>
+                          <div className="mt-2 grid grid-cols-2 gap-2">
+                            <div>
+                              <label className={labelCls} htmlFor={`sig-${p.key}-${si}-channels`}>Channels</label>
+                              <input
+                                id={`sig-${p.key}-${si}-channels`}
+                                type="number"
+                                min={1}
+                                className={inputCls}
+                                placeholder="1"
+                                value={s.channels}
+                                onChange={(e) => setSignal(i, si, { channels: e.target.value })}
+                              />
+                            </div>
+                            <div>
+                              <label className={labelCls} htmlFor={`sig-${p.key}-${si}-direction`}>Signal direction</label>
+                              <select
+                                id={`sig-${p.key}-${si}-direction`}
+                                className={inputCls}
+                                value={s.direction}
+                                onChange={(e) => setSignal(i, si, { direction: e.target.value })}
+                              >
+                                <option value="">inherit port</option>
+                                {DIRECTIONS.map((d) => (
+                                  <option key={d} value={d}>
+                                    {d}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+                          {s.domain === "audio" ? (
+                            <label className="mt-2 flex items-center gap-2 text-xs text-slate-600">
+                              <input
+                                type="checkbox"
+                                checked={s.balanced}
+                                onChange={(e) => setSignal(i, si, { balanced: e.target.checked })}
+                              />
+                              Balanced
+                            </label>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => setPorts((ps) => ps.filter((_, j) => j !== i))}
+                      className="text-xs font-medium text-slate-400 hover:text-red-600"
+                    >
+                      Remove port
+                    </button>
                   </div>
                 </div>
-
-                <div className="mt-3 text-right">
-                  <button
-                    onClick={() => setPorts((ps) => ps.filter((_, j) => j !== i))}
-                    className="text-xs font-medium text-slate-400 hover:text-red-600"
-                  >
-                    Remove port
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -411,10 +565,19 @@ export function OdioAuthor({
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-slate-900">Power</h2>
             <button
+              type="button"
               onClick={() =>
                 setPower((p) => [
                   ...p,
-                  { key: k(), type: "ac", voltageRange: "", nominalVoltage: "", standard: "" }
+                  {
+                    key: k(),
+                    type: "ac",
+                    voltageRange: "",
+                    nominalVoltage: "",
+                    standard: "",
+                    connector: "",
+                    frequencyHz: ""
+                  }
                 ])
               }
               className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-400"
@@ -424,48 +587,117 @@ export function OdioAuthor({
           </div>
           <div className="mt-3 space-y-3">
             {power.map((pw, i) => (
-              <div key={pw.key} className="grid grid-cols-4 gap-2 rounded-lg border border-slate-200 bg-white p-3">
-                <select
-                  className={inputCls}
-                  value={pw.type}
-                  onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, type: e.target.value } : x)))}
-                >
-                  {POWER_TYPES.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  className={inputCls}
-                  placeholder="100-240V"
-                  value={pw.voltageRange}
-                  onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, voltageRange: e.target.value } : x)))}
-                />
-                <input
-                  className={inputCls}
-                  placeholder="V (DC)"
-                  value={pw.nominalVoltage}
-                  onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, nominalVoltage: e.target.value } : x)))}
-                />
-                <div className="flex gap-1">
-                  <input
+              <div key={pw.key} className="space-y-2 rounded-lg border border-slate-200 bg-white p-3">
+                <div className="grid grid-cols-4 gap-2">
+                  <select
+                    aria-label="Power type"
                     className={inputCls}
-                    placeholder="std (802.3at)"
-                    value={pw.standard}
-                    onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, standard: e.target.value } : x)))}
-                  />
-                  <button
-                    onClick={() => setPower((p) => p.filter((_, j) => j !== i))}
-                    className="shrink-0 px-1 text-slate-400 hover:text-red-600"
-                    aria-label="remove power input"
+                    value={pw.type}
+                    onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, type: e.target.value } : x)))}
                   >
-                    ×
-                  </button>
+                    {POWER_TYPES.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    aria-label="Voltage range"
+                    className={inputCls}
+                    placeholder="100-240V"
+                    value={pw.voltageRange}
+                    onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, voltageRange: e.target.value } : x)))}
+                  />
+                  <input
+                    aria-label="Nominal voltage"
+                    className={inputCls}
+                    placeholder="V (DC)"
+                    value={pw.nominalVoltage}
+                    onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, nominalVoltage: e.target.value } : x)))}
+                  />
+                  <div className="flex gap-1">
+                    <input
+                      aria-label="Power standard"
+                      className={inputCls}
+                      placeholder="std (802.3at)"
+                      value={pw.standard}
+                      onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, standard: e.target.value } : x)))}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setPower((p) => p.filter((_, j) => j !== i))}
+                      className="shrink-0 px-1 text-slate-400 hover:text-red-600"
+                      aria-label="remove power input"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <select
+                    aria-label="Power connector"
+                    className={inputCls}
+                    value={pw.connector}
+                    onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, connector: e.target.value } : x)))}
+                  >
+                    <option value="">connector</option>
+                    {CONNECTORS.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    aria-label="Frequency"
+                    className={inputCls}
+                    placeholder="frequency (50/60)"
+                    value={pw.frequencyHz}
+                    onChange={(e) => setPower((p) => p.map((x, j) => (j === i ? { ...x, frequencyHz: e.target.value } : x)))}
+                  />
                 </div>
               </div>
             ))}
           </div>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <div>
+              <label className={labelCls} htmlFor="power-typical">Typical watts</label>
+              <input
+                id="power-typical"
+                className={inputCls}
+                inputMode="decimal"
+                value={consumption.typical}
+                onChange={(e) => setConsumption({ ...consumption, typical: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className={labelCls} htmlFor="power-max">Max watts</label>
+              <input
+                id="power-max"
+                className={inputCls}
+                inputMode="decimal"
+                value={consumption.max}
+                onChange={(e) => setConsumption({ ...consumption, max: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className={labelCls} htmlFor="power-standby">Standby watts</label>
+              <input
+                id="power-standby"
+                className={inputCls}
+                inputMode="decimal"
+                value={consumption.standby}
+                onChange={(e) => setConsumption({ ...consumption, standby: e.target.value })}
+              />
+            </div>
+          </div>
+          <label className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+            <input
+              type="checkbox"
+              checked={consumption.redundant}
+              onChange={(e) => setConsumption({ ...consumption, redundant: e.target.checked })}
+            />
+            Redundant supplies
+          </label>
         </section>
       </div>
 
@@ -475,6 +707,7 @@ export function OdioAuthor({
           <h2 className="text-lg font-semibold text-slate-900">Preview</h2>
           <div className="flex gap-2">
             <button
+              type="button"
               disabled={errors.length > 0}
               onClick={() => download(`${fileBase}.odio`, json, "application/vnd.odio+json")}
               className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-medium text-white enabled:hover:bg-brand-700 disabled:opacity-40"
@@ -482,6 +715,7 @@ export function OdioAuthor({
               Download .odio
             </button>
             <button
+              type="button"
               disabled={errors.length > 0}
               onClick={() => download(`${fileBase}.io-table.html`, renderTableHtml(doc as never), "text/html")}
               className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 enabled:hover:border-brand-400 disabled:opacity-40"
@@ -506,11 +740,22 @@ export function OdioAuthor({
           </div>
         )}
 
+        {warnings.length > 0 ? (
+          <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+            <ul className="list-disc space-y-0.5 pl-4">
+              {warnings.map((w, i) => (
+                <li key={i}>{w}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         {/* Publish (gated to signed-in manufacturers, scoped to approved brands). */}
         <div className="mt-3">
           {signedIn && brands.length > 0 ? (
             <>
               <button
+                type="button"
                 onClick={publish}
                 disabled={!canPublish}
                 className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white enabled:hover:bg-emerald-700 disabled:opacity-40"
@@ -573,7 +818,7 @@ export function OdioAuthor({
 
         <details className="mt-4">
           <summary className="cursor-pointer text-sm text-slate-500">View .odio source</summary>
-          <pre className="mt-2 max-h-96 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">
+          <pre data-testid="odio-source" className="mt-2 max-h-96 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">
             {json}
           </pre>
         </details>

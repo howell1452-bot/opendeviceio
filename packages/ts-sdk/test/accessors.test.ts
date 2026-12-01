@@ -63,19 +63,21 @@ describe("cross-cutting example: lan-a port", () => {
 describe("DSP gpio port", () => {
   const gpio = portById(dsp, "gpio");
 
-  it("gpio control signal has channels=8", () => {
+  it("is eight separately addressable connectors, not one 10-pole block", () => {
+    expect(gpio.count).toBe(8);
+    expect(gpio.poleCount).toBeUndefined();
     const gpioSignal = gpio.signals.find(
       (s) => (s as { transport?: string }).transport === "gpio"
     ) as { channels?: number } | undefined;
-    expect(gpioSignal?.channels).toBe(8);
+    expect(gpioSignal).toBeDefined();
+    expect(gpioSignal?.channels ?? 1).toBe(1);
+    expect(
+      signalsByDomain(dsp, "power").some(({ port }) => (port as { id: string }).id === "gpio")
+    ).toBe(false);
   });
 
-  it("also carries a 5V DC power source flow", () => {
-    const power = signalsByDomain(dsp, "power").find(
-      ({ port }) => (port as { id: string }).id === "gpio"
-    );
-    expect(power).toBeDefined();
-    expect((power!.signal as { nominalVoltage?: number }).nominalVoltage).toBe(5);
+  it("counts eight connectors", () => {
+    expect(portConnectorCount(gpio)).toBe(8);
   });
 });
 

@@ -1,0 +1,80 @@
+{
+  "$id": "https://opendeviceio.org/schema/v0.1/pinouts.json",
+  "title": "OpenDeviceIO pinout library",
+  "description": "Versioned catalog of standard pinouts for .odio files (written in JSON syntax). A port.pinout string names one id. Resolving an id yields the same shape as port.poles[] (pole, function, label). When a port also has poles[], that array is a full override and the template is not applied. This library does not infer a pinout from transport, balanced, or poleCount, and it does not define a GPIO template (headers are device-specific). Ids are stable: pole order and meaning of an existing id do not change.",
+  "pinoutVersion": "0.1.0",
+  "pinouts": [
+    {
+      "id": "balanced-audio-3",
+      "title": "Mono balanced audio",
+      "description": "Three-pole balanced audio, one circuit: hot, cold, ground. Typical on a 3-pole euroblock or phoenix jack. Stereo uses balanced-audio-5.",
+      "poles": [
+        { "pole": 1, "function": "audio+", "label": "+" },
+        { "pole": 2, "function": "audio-", "label": "-" },
+        { "pole": 3, "function": "gnd", "label": "G" }
+      ]
+    },
+    {
+      "id": "balanced-audio-5",
+      "title": "Stereo balanced audio",
+      "description": "Five-pole stereo balanced audio: left hot, left cold, ground, right hot, right cold. Same function names already used on labeled euroblock outputs (audio-l+, audio-l-, gnd, audio-r+, audio-r-).",
+      "poles": [
+        { "pole": 1, "function": "audio-l+", "label": "L+" },
+        { "pole": 2, "function": "audio-l-", "label": "L-" },
+        { "pole": 3, "function": "gnd", "label": "G" },
+        { "pole": 4, "function": "audio-r+", "label": "R+" },
+        { "pole": 5, "function": "audio-r-", "label": "R-" }
+      ]
+    },
+    {
+      "id": "unbalanced-audio-2",
+      "title": "Unbalanced audio",
+      "description": "Two-pole unbalanced audio: signal (+) and return (-).",
+      "poles": [
+        { "pole": 1, "function": "audio+", "label": "+" },
+        { "pole": 2, "function": "audio-", "label": "-" }
+      ]
+    },
+    {
+      "id": "rs232-3",
+      "title": "RS-232, three pole",
+      "description": "Three-pole RS-232: transmit, receive, ground. The usual 3-pole euroblock / phoenix COM order.",
+      "poles": [
+        { "pole": 1, "function": "tx", "label": "TX" },
+        { "pole": 2, "function": "rx", "label": "RX" },
+        { "pole": 3, "function": "gnd", "label": "GND" }
+      ]
+    },
+    {
+      "id": "rs232-5",
+      "title": "RS-232, five pole",
+      "description": "Five-pole RS-232 in the captive-screw COM order TX, RX, GND, RTS, CTS. That is the order commonly silkscreened on AV control-processor COM blocks (including Crestron 5-pin 3.5 mm COM ports): transmit, receive, ground, then the two handshake lines. It is not the DB-9 pin assignment. A device that swaps RTS and CTS, or that places ground on another pole, overrides this template with poles[].",
+      "poles": [
+        { "pole": 1, "function": "tx", "label": "TX" },
+        { "pole": 2, "function": "rx", "label": "RX" },
+        { "pole": 3, "function": "gnd", "label": "GND" },
+        { "pole": 4, "function": "rts", "label": "RTS" },
+        { "pole": 5, "function": "cts", "label": "CTS" }
+      ]
+    },
+    {
+      "id": "relay-2",
+      "title": "Relay, normally open",
+      "description": "Two-pole normally-open relay contact: NO, then COM. A device that labels COM first overrides this template with poles[].",
+      "poles": [
+        { "pole": 1, "function": "no", "label": "NO" },
+        { "pole": 2, "function": "com", "label": "COM" }
+      ]
+    },
+    {
+      "id": "relay-3",
+      "title": "Relay, changeover",
+      "description": "Three-pole changeover relay: NO, NC, COM. A device that uses a different pole order overrides this template with poles[].",
+      "poles": [
+        { "pole": 1, "function": "no", "label": "NO" },
+        { "pole": 2, "function": "nc", "label": "NC" },
+        { "pole": 3, "function": "com", "label": "COM" }
+      ]
+    }
+  ]
+}

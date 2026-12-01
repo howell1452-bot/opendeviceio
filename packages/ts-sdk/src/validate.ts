@@ -17,6 +17,7 @@ const addFormats: AddFormatsFn =
     : addFormatsCandidate.default;
 import deviceSchema from "./schema.js";
 import type { OpenDeviceIODevice as Device } from "./types.js";
+import { pinoutWarnings, type PinoutWarning } from "./pinouts.js";
 
 /** A single schema validation failure, derived from an Ajv error. */
 export interface ValidationError {
@@ -30,10 +31,18 @@ export interface ValidationError {
   params: Record<string, unknown>;
 }
 
+/**
+ * A non-fatal note. Schema success does not clear these. The pinout library
+ * emits one when `poles[]` overrides `pinout`.
+ */
+export type ValidationWarning = PinoutWarning;
+
 /** Result of validating an arbitrary value against the ODIO device schema. */
 export interface ValidationResult {
   valid: boolean;
   errors: ValidationError[];
+  /** Always present. Empty when there is nothing to note. */
+  warnings: ValidationWarning[];
 }
 
 const ajv = new Ajv2020({
@@ -76,12 +85,13 @@ export function toValidationError(err: ErrorObject): ValidationError {
  * schema. Never throws; returns structured errors instead.
  */
 export function validate(obj: unknown): ValidationResult {
+  const warnings = pinoutWarnings(obj);
   const valid = compiled(obj) as boolean;
   if (valid) {
-    return { valid: true, errors: [] };
+    return { valid: true, errors: [], warnings };
   }
   const errors = (compiled.errors ?? []).map(toValidationError);
-  return { valid: false, errors };
+  return { valid: false, errors, warnings };
 }
 
 /** Format validation errors into a single readable, multi-line string. */

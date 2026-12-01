@@ -109,9 +109,13 @@ public class FixtureTests
             }
         }
 
-        // Round-trip: deserializing must keep the same object keys.
+        // Round-trip: deserializing must keep the same object keys. Null optional
+        // members (expandedPrograms when a device has no pin map) are omitted so
+        // they do not appear as extra keys the generator never wrote.
         var doc = JsonConvert.DeserializeObject<DocumentPrograms>(root.ToString());
-        var again = JObject.Parse(JsonConvert.SerializeObject(doc));
+        var again = JObject.Parse(JsonConvert.SerializeObject(
+            doc,
+            new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
         Assert.Equal(
             root.Properties().Select(p => p.Name).OrderBy(n => n),
             again.Properties().Select(p => p.Name).OrderBy(n => n));

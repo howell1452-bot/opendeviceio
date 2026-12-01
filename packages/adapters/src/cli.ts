@@ -28,10 +28,11 @@ interface CliArgs {
   target: string;
   out?: string;
   esFormat: "array" | "bulk";
+  pinView: "collapsed" | "expanded" | "both";
 }
 
 function parseArgs(argv: string[]): CliArgs {
-  const args: CliArgs = { target: "easyschematic", esFormat: "array" };
+  const args: CliArgs = { target: "easyschematic", esFormat: "array", pinView: "collapsed" };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--target" || a === "-t") {
@@ -44,6 +45,12 @@ function parseArgs(argv: string[]): CliArgs {
         throw new Error(`Invalid --es-format "${v}": expected "array" or "bulk".`);
       }
       args.esFormat = v;
+    } else if (a === "--pin-view") {
+      const v = argv[++i];
+      if (v !== "collapsed" && v !== "expanded" && v !== "both") {
+        throw new Error(`Invalid --pin-view "${v}": expected collapsed, expanded, or both.`);
+      }
+      args.pinView = v;
     } else if (a === "--help" || a === "-h") {
       printUsage();
       process.exit(0);
@@ -66,6 +73,7 @@ function printUsage(): void {
       `  --target, -t   adapter id (default: easyschematic): ${adapterIds.join(", ")}`,
       "  --es-format    EasySchematic envelope: array | bulk (default: array)",
       "  --out,    -o   output file path (default: alongside input)",
+      "  --pin-view     DXF pin view to INSERT: collapsed | expanded | both",
       ""
     ].join("\n")
   );
@@ -123,7 +131,7 @@ function main(): void {
     // The adapter accepts device, bundle, or cable documents and routes
     // internally; the OdioDevice cast satisfies the Adapter signature. The
     // --es-format option is only consumed by the EasySchematic adapter.
-    result = adapter.export(document as unknown as OdioDevice, { format: args.esFormat });
+    result = adapter.export(document as unknown as OdioDevice, { format: args.esFormat, insertPinView: args.pinView });
   } catch (err) {
     process.stderr.write(`Error: ${(err as Error).message}\n`);
     process.exit(1);
