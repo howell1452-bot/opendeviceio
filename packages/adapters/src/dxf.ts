@@ -271,6 +271,137 @@ export function patchAttributeRecords(dxf: string, attributes: DxfBlockAttribute
   return lines.join(nl);
 }
 
+type DxfPair = [code: string, value: string];
+
+/** Split a DXF string into its records: each record starts at a group-0 pair. */
+function dxfRecords(dxf: string): { pairs: DxfPair[][]; nl: string; trailing: string } {
+  const nl = dxf.includes("\r\n") ? "\r\n" : "\n";
+  const lines = dxf.split(/\r?\n/);
+  const records: DxfPair[][] = [];
+  let i = 0;
+  for (; i + 1 < lines.length; i += 2) {
+    const pair: DxfPair = [lines[i], lines[i + 1]];
+    if (pair[0].trim() === "0" || records.length === 0) records.push([pair]);
+    else records[records.length - 1].push(pair);
+  }
+  return { pairs: records, nl, trailing: lines.slice(i).join(nl) };
+}
+
+function joinRecords(records: DxfPair[][], nl: string, trailing: string): string {
+  const out: string[] = [];
+  for (const r of records) for (const [c, v] of r) out.push(c, v);
+  if (trailing.length > 0 || out.length === 0) out.push(trailing);
+  return out.join(nl);
+}
+
+/** Group code as the writer emits it (no padding). */
+function gc(code: number): string {
+  return String(code);
+}
+
+/**
+ * Rewrite ATTDEF / ATTRIB records into the layout AutoCAD's strict DXF reader
+ * expects (the same layout ezdxf and AutoCAD itself write):
+ *
+ *   AcDbText:                  10 20 30 40 1 [50 41 51] 7 [72 11 21 31]
+ *   AcDbAttributeDefinition:   3 2 70 [74]            (ATTDEF)
+ *   AcDbAttribute:             2 70 [74]              (ATTRIB)
+ *
+ * @tarikjabiri/dxf 2.8.9 writes the TEXT vertical alignment (group 73) inside
+ * the AcDbText subclass of ATTDEF/ATTRIB. In an attribute, 73 is the
+ * (unused) field length and belongs to the attribute subclass, and vertical
+ * alignment is 74. AutoCAD rejects the misplaced group ("press ENTER to
+ * continue", drawing discarded); ezdxf, LibreDWG and ODA accept it silently.
+ *
+ * INSERT is normalised too: 66 (attributes follow) first in AcDbBlockReference,
+ * and the MINSERT-only defaults (70/71/44/45) dropped.
+ */
+export function canonicalizeDxfEntities(dxf: string): string {
+  const { pairs: records, nl, trailing } = dxfRecords(dxf);
+  for (let r = 0; r < records.length; r++) {
+    const rec = records[r];
+    const type = rec[0][1].trim();
+    if (type === "ATTDEF" || type === "ATTRIB") records[r] = canonicalAttribute(rec, type);
+    else if (type === "INSERT") records[r] = canonicalInsert(rec);
+  }
+  return joinRecords(records, nl, trailing);
+}
+
+function splitAtSubclass(rec: DxfPair[], marker: string): [DxfPair[], DxfPair[]] | null {
+  const idx = rec.findIndex(([c, v]) => c.trim() === "100" && v.trim() === marker);
+  return idx < 0 ? null : [rec.slice(0, idx), rec.slice(idx + 1)];
+}
+
+function canonicalAttribute(rec: DxfPair[], type: "ATTDEF" | "ATTRIB"): DxfPair[] {
+  const split = splitAtSubclass(rec, "AcDbText");
+  if (!split) return rec;
+  const [head, body] = split;
+  const g = new Map<string, string>();
+  for (const [c, v] of body) {
+    const k = c.trim();
+    if (k === "100") continue;
+    if (!g.has(k)) g.set(k, v);
+  }
+  const out: DxfPair[] = [...head, [gc(100), "AcDbText"]];
+  const put = (code: number) => {
+    const v = g.get(String(code));
+    if (v !== undefined) out.push([gc(code), v]);
+  };
+  put(10);
+  put(20);
+  put(30);
+  put(40);
+  out.push([gc(1), g.get("1") ?? ""]);
+  for (const code of [50, 41, 51, 7]) put(code);
+  const h = Number(g.get("72") ?? "0");
+  const v = Number(g.get("73") ?? g.get("74") ?? "0");
+  if (h !== 0 || v !== 0) {
+    if (h !== 0) out.push([gc(72), String(h)]);
+    // Second alignment point: required whenever the text is not left/baseline.
+    out.push([gc(11), g.get("11") ?? g.get("10") ?? "0"]);
+    out.push([gc(21), g.get("21") ?? g.get("20") ?? "0"]);
+    out.push([gc(31), g.get("31") ?? g.get("30") ?? "0"]);
+  }
+  if (type === "ATTDEF") {
+    out.push([gc(100), "AcDbAttributeDefinition"]);
+    out.push([gc(3), g.get("3") ?? ""]);
+  } else {
+    out.push([gc(100), "AcDbAttribute"]);
+  }
+  out.push([gc(2), g.get("2") ?? ""]);
+  out.push([gc(70), g.get("70") ?? "0"]);
+  if (v !== 0) out.push([gc(74), String(v)]);
+  return out;
+}
+
+function canonicalInsert(rec: DxfPair[]): DxfPair[] {
+  const split = splitAtSubclass(rec, "AcDbBlockReference");
+  if (!split) return rec;
+  const [head, body] = split;
+  const g = new Map<string, string>();
+  for (const [c, v] of body) if (!g.has(c.trim())) g.set(c.trim(), v);
+  const out: DxfPair[] = [...head, [gc(100), "AcDbBlockReference"]];
+  if (g.get("66")?.trim() === "1") out.push([gc(66), "1"]);
+  for (const code of [2, 10, 20, 30, 41, 42, 43, 50]) {
+    const v = g.get(String(code));
+    if (v !== undefined) out.push([gc(code), v]);
+  }
+  // MINSERT column/row data only when it is not the single-insert default.
+  const cols = g.get("70")?.trim() ?? "1";
+  const rows = g.get("71")?.trim() ?? "1";
+  if (cols !== "1" || rows !== "1") {
+    for (const code of [70, 71, 44, 45]) {
+      const v = g.get(String(code));
+      if (v !== undefined) out.push([gc(code), v]);
+    }
+  }
+  for (const code of [210, 220, 230]) {
+    const v = g.get(String(code));
+    if (v !== undefined) out.push([gc(code), v]);
+  }
+  return out;
+}
+
 function uniqueBlockName(base: string, used: Set<string>): string {
   let name = blockName(base);
   let n = 1;
@@ -399,7 +530,7 @@ function buildDxf(
 
   const raw = dxf.stringify();
   const attrs = placements[0]?.attributes ?? [];
-  return patchAttributeRecords(raw, attrs);
+  return canonicalizeDxfEntities(patchAttributeRecords(raw, attrs));
 }
 
 /**
