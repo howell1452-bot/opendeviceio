@@ -1,0 +1,344 @@
+{
+  "id": "qsc/core-8-flex",
+  "ports": [
+    {
+      "id": "flex-analog-in",
+      "link": {
+        "type": "analog-audio"
+      },
+      "count": 8,
+      "label": "Flex Analog Audio Inputs",
+      "signals": [
+        {
+          "domain": "audio",
+          "balanced": true,
+          "bitDepth": 24,
+          "channels": 1,
+          "levelDbu": 24,
+          "transport": "analog",
+          "phantomPower": true,
+          "sampleRateHz": 48000,
+          "impedanceOhms": 7200,
+          "maxChannelsPerCircuit": 1
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "inputs",
+        "order": 1
+      },
+      "connector": "xlr-3-f",
+      "direction": "input"
+    },
+    {
+      "id": "flex-analog-out",
+      "link": {
+        "type": "analog-audio"
+      },
+      "count": 8,
+      "label": "Flex Analog Audio Outputs",
+      "signals": [
+        {
+          "domain": "audio",
+          "balanced": true,
+          "bitDepth": 24,
+          "channels": 1,
+          "levelDbu": 24,
+          "transport": "analog",
+          "sampleRateHz": 48000,
+          "impedanceOhms": 332,
+          "maxChannelsPerCircuit": 1
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "outputs",
+        "order": 1
+      },
+      "connector": "xlr-3-m",
+      "direction": "output"
+    },
+    {
+      "id": "gpio",
+      "link": {
+        "type": "twisted-pair"
+      },
+      "count": 8,
+      "label": "GPIO",
+      "signals": [
+        {
+          "domain": "control",
+          "channels": 8,
+          "transport": "gpio"
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "control",
+        "order": 1
+      },
+      "connector": "terminal-block",
+      "direction": "bidirectional"
+    },
+    {
+      "id": "ethernet-1",
+      "link": {
+        "type": "ethernet",
+        "speed": "1g",
+        "standard": "1000base-t"
+      },
+      "label": "Gigabit Ethernet Port 1",
+      "signals": [
+        {
+          "domain": "network",
+          "managed": true,
+          "protocols": [
+            "q-lan",
+            "aes67",
+            "dante"
+          ],
+          "transport": "av-network",
+          "vlanCapable": true
+        },
+        {
+          "domain": "audio",
+          "transport": "aes67",
+          "networkChannels": 64
+        },
+        {
+          "domain": "audio",
+          "transport": "dante",
+          "networkChannels": 8
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "network",
+        "order": 1
+      },
+      "connector": "rj45",
+      "direction": "bidirectional"
+    },
+    {
+      "id": "ethernet-2",
+      "link": {
+        "type": "ethernet",
+        "speed": "1g",
+        "standard": "1000base-t"
+      },
+      "label": "Gigabit Ethernet Port 2",
+      "signals": [
+        {
+          "domain": "network",
+          "managed": true,
+          "protocols": [
+            "q-lan",
+            "aes67",
+            "dante"
+          ],
+          "transport": "av-network",
+          "vlanCapable": true
+        },
+        {
+          "domain": "audio",
+          "transport": "aes67",
+          "networkChannels": 64
+        },
+        {
+          "domain": "audio",
+          "transport": "dante",
+          "networkChannels": 8
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "network",
+        "order": 2
+      },
+      "connector": "rj45",
+      "direction": "bidirectional"
+    },
+    {
+      "id": "usb-audio",
+      "link": {
+        "type": "usb",
+        "usbRole": "device",
+        "standard": "usb-2.0"
+      },
+      "label": "USB Audio",
+      "signals": [
+        {
+          "domain": "audio",
+          "bitDepth": 16,
+          "channels": 8,
+          "transport": "usb-uac",
+          "sampleRateHz": 48000,
+          "maxChannelsPerCircuit": 8
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "control",
+        "order": 2
+      },
+      "connector": "usb-b",
+      "direction": "bidirectional"
+    },
+    {
+      "id": "usb-host",
+      "link": {
+        "type": "usb",
+        "usbRole": "host",
+        "standard": "usb-2.0"
+      },
+      "label": "USB Host (Type A)",
+      "notes": "Supports USB audio device hosting for standard USB headsets and speakerphones (one device at a time).",
+      "signals": [
+        {
+          "domain": "data",
+          "transport": "usb-data"
+        }
+      ],
+      "location": {
+        "face": "rear",
+        "group": "control",
+        "order": 3
+      },
+      "connector": "usb-a",
+      "direction": "output"
+    }
+  ],
+  "power": {
+    "inputs": [
+      {
+        "type": "ac",
+        "connector": "iec-c14",
+        "frequencyHz": "50/60",
+        "voltageRange": "100-240V"
+      }
+    ],
+    "heatBtuPerHour": 110,
+    "consumptionWatts": {
+      "typical": 40
+    }
+  },
+  "device": {
+    "model": "Core 8 Flex",
+    "category": "av/processor/audio",
+    "productUrl": "https://www.qsys.com",
+    "productLine": "Q-SYS",
+    "manufacturer": "QSC"
+  },
+  "$schema": "https://opendeviceio.org/schema/v0.1/device.schema.json",
+  "physical": {
+    "mounting": [
+      "rack",
+      "surface"
+    ],
+    "rackUnits": 1,
+    "rackWidth": "half",
+    "dimensionsMm": {
+      "depth": 286.6,
+      "width": 220,
+      "height": 43.6
+    },
+    "rackMountable": true
+  },
+  "standards": [
+    {
+      "name": "UL 62368-1",
+      "category": "safety"
+    },
+    {
+      "name": "FCC Part 15",
+      "category": "emc"
+    },
+    {
+      "name": "AES67",
+      "category": "av"
+    },
+    {
+      "name": "Dante",
+      "category": "av"
+    },
+    {
+      "name": "Q-LAN",
+      "category": "av"
+    },
+    {
+      "name": "RoHS",
+      "category": "env"
+    },
+    {
+      "name": "CE",
+      "category": "env"
+    }
+  ],
+  "parameters": {
+    "inputThd": "< 0.1% @ +24 dBu",
+    "outputThd": "0.005% typical",
+    "aecChannels": {
+      "unit": "channels",
+      "value": 8
+    },
+    "gpioChannels": {
+      "unit": "channels",
+      "value": 8
+    },
+    "outputCrosstalk": "> 90 dB @ 1 kHz",
+    "multitrackPlayer": {
+      "unit": "tracks (up to 32 with license)",
+      "value": 16
+    },
+    "inputDynamicRange": "> 104 dB",
+    "outputDynamicRange": "> 108 dB",
+    "onboardFlexChannels": {
+      "unit": "configurable input/output",
+      "value": 8
+    },
+    "inputToInputCrosstalk": "> 90 dB @ 1 kHz",
+    "maxNetworkPeripherals": {
+      "unit": "devices",
+      "value": 32
+    },
+    "voipSoftphoneInstances": {
+      "unit": "instances",
+      "value": 2
+    },
+    "networkAudioChannelsQlan": {
+      "unit": "channels (64x64)",
+      "value": 64
+    },
+    "networkAudioChannelsDante": {
+      "unit": "channels (8x8 included, up to 32x32 with license)",
+      "value": 8
+    },
+    "audioInputFrequencyResponse": "20 Hz to 20 kHz",
+    "audioOutputFrequencyResponse": "20 Hz to 20 kHz"
+  },
+  "provenance": {
+    "method": "llm-extraction",
+    "generator": "genie/0.1.0",
+    "confidence": {
+      "overall": 0.9863,
+      "lowConfidenceFields": [
+        "ports[0].connector",
+        "ports[1].connector",
+        "ports[2].connector",
+        "power.inputs[0].voltageRange"
+      ]
+    },
+    "validation": {
+      "date": "2026-05-30",
+      "status": "draft"
+    },
+    "sourceDocuments": [
+      {
+        "title": "q_dn_cin_core_8flex_specs.pdf",
+        "sha256": "6e8569846de6afdbc6f6ed5741290213934047f8c9f416933ff8f18216f4ffac",
+        "retrieved": "2026-05-30"
+      }
+    ]
+  },
+  "odioVersion": "0.1.0"
+}
