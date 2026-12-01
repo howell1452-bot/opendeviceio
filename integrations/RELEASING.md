@@ -1,59 +1,98 @@
-# Releasing the design-tool plugins (signed, downloadable)
+# Releasing the design-tool packages
 
-The lightweight "build it yourself" form isn't viable for most users, so the goal is
-**signed installers people download and double-click**. This documents the pipeline and
-the one-time setup. The CI is in `.github/workflows/release-plugins.yml`.
+Unsigned builds are what we ship. Signing stays wired up and runs only when the Azure
+Trusted Signing secrets are present; with them absent, the workflow still produces
+the artifacts and logs nothing signed. The workflow is
+[`.github/workflows/release-plugins.yml`](../.github/workflows/release-plugins.yml).
+One-time signing setup, if you add it later, is in
+[`SIGNING-SETUP.md`](./SIGNING-SETUP.md).
 
-> **Doing this for the first time?** Follow the step-by-step, copy-pasteable
-> [`SIGNING-SETUP.md`](./SIGNING-SETUP.md): an unsigned proof-of-build first, then
-> Azure Trusted Signing, then the signed tag, then Adobe Exchange for InDesign.
-> This file is the overview/reference; that file is the checklist.
+## What a release contains
 
-## What's automated vs. what only you can provide
+Asset names are **versionless**, so
 
-Automated (GitHub Actions, Windows + Linux runners):
-- Build the AutoCAD add-in and Visio app, package the AutoCAD auto-load `.bundle`, and
-  package the InDesign UXP `.ccx`.
-- **Authenticode-sign** the Windows binaries when signing secrets are present.
-- Publish all artifacts to a **GitHub Release** on a `plugins-v*` tag.
+`https://github.com/howell1452-bot/opendeviceio/releases/latest/download/<name>`
 
-Only you can provide (CI/this repo cannot):
-1. **A code-signing identity.** Without it, Windows shows SmartScreen / "unknown
-   publisher" warnings — the exact thing that blocks the 90%.
-2. **A first green build.** The C# projects must compile against your target AutoCAD /
-   Visio versions (the scaffolds are untested in this repo). Fix compile errors the first
-   run surfaces.
-3. **Testing in the actual apps.** CI can't run AutoCAD / Visio / InDesign.
+keeps working. The names live in one place, [`apps/web/lib/downloads.ts`](../apps/web/lib/downloads.ts),
+and a test checks that every name also appears in the workflow:
 
-## Signing options (Windows: AutoCAD + Visio)
+| File | What it is |
+| --- | --- |
+| `OdioImport-autocad.zip` | AutoCAD 2019–2027 autoload bundle |
+| `OdioImport-autocad.msi` | Per-user MSI for that bundle |
+| `OdioToVisio.zip` | `OdioToVisio\` folder (exe, config, Newtonsoft.Json.dll, LICENSE.txt) |
+| `OdioToVisio.msi` | Per-user MSI plus a Start-menu shortcut |
+| `opendeviceio-indesign.ccx` | InDesign UXP package (`manifest.json` at the zip root) |
+| `opendeviceio-mcp.mcpb` | MCP bundle for Claude Desktop extensions |
+| `odio-export-windows-x64.zip` | Compiled `odio-export` CLI |
+| `odio-export-macos-arm64.zip` | CLI, Apple silicon (Bun ad-hoc signed) |
+| `odio-export-macos-x64.zip` | CLI, Intel Mac |
+| `odio-export-linux-x64.zip` | CLI |
+| `opendeviceio-adapters.tgz` | `npm pack` of `@opendeviceio/adapters` (not an `npm publish`) |
+| `SHA256SUMS.txt` | `sha256sum` of the eleven packages |
 
-Since 2023 the CA/Browser Forum requires OV/EV code-signing keys to live on hardware or
-in the cloud (you usually can't export a plain `.pfx` for a new cert), so the practical
-choices are:
+That is 12 assets. Plugin releases must stay the **only non-prerelease** releases in
+this repo. Any other non-prerelease release becomes `latest` and the download URLs
+move. Use a prerelease flag for anything else, or stop using `latest` in the URLs.
 
-- **Azure Trusted Signing (recommended).** ~$10/month, cloud-based, no HSM, first-class
-  GitHub Action (`azure/trusted-signing-action`, already wired in the workflow). After
-  identity validation you get a publicly-trusted cert. Set these repo **secrets**:
-  `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `TRUSTED_SIGNING_ENDPOINT`,
-  `TRUSTED_SIGNING_ACCOUNT`, `TRUSTED_SIGNING_PROFILE`.
-- **EV via cloud HSM** (DigiCert KeyLocker, SSL.com eSigner): best SmartScreen reputation
-  from day one; more cost/setup. Swap the sign step for the vendor's action.
-- **OV `.pfx` in a secret**: only if your CA still issues exportable OV certs (rare now).
+`/tools` links each user-facing file at `releases/latest/download/<name>`. **Do not
+merge that website change until `plugins-v0.1.0` exists and lists these 12 assets.**
+Until then the buttons 404.
 
-InDesign is **not** Authenticode — distribute the `.ccx` via **Adobe Exchange** (free;
-Adobe reviews and signs on submission) or sideload it through the Creative Cloud desktop
-app. Marketplace listing is the path that gives users a trusted one-click install.
+## What CI does and does not do
 
-## Cut a release
+On every pull request, `.github/workflows/ci.yml` (`integrations` job) builds the
+AutoCAD and Visio projects on `ubuntu-latest`, checks the bundle payload, runs the
+DrawProgram fixture tests, lints the WiX / PackageContents / InDesign manifest, and
+validates the MCPB manifest.
 
-1. Configure the signing secrets above (one time).
-2. Tag and push: `git tag plugins-v0.1.0 && git push origin plugins-v0.1.0`.
-3. The workflow builds, signs, and creates the GitHub Release with the three downloads.
-4. The website `/tools` page links users to the Releases page.
+The release workflow (tag `plugins-v*`, or a manual run that only uploads artifacts):
 
-## Recommended hardening before a public release
+- **windows** — .NET 8 and 10, all three AutoCAD TFMs, Visio, the `.bundle`, both
+  MSIs (WiX **5.0.2** and `WixToolset.UI.wixext/5.0.2`, `-bindpath`), optional
+  Authenticode when `AZURE_CLIENT_ID` is set.
+- **indesign** — `opendeviceio-indesign.ccx`.
+- **mcpb** — `scripts/build-mcpb.sh`.
+- **cli** — `bun build --compile` for the four `odio-export` targets. `zip` keeps
+  the executable bit. macOS builds are ad-hoc signed by Bun; users clear quarantine
+  with `xattr -d com.apple.quarantine ./odio-export` or right-click > Open.
+- **npm** — packs the adapters tarball. It does **not** publish to npm.
+- **release** — tag only. Attaches the 12 files with `make_latest: true`.
 
-- AutoCAD: ship a WiX **MSI** (in addition to the `.bundle`) for a familiar installer.
-- Visio: promote the console preview to a proper **VSTO/COM add-in** (ribbon button) with
-  an MSI that registers it; the current build draws via COM but isn't a packaged add-in.
-- InDesign: submit to Adobe Exchange for the trusted one-click install.
+The tag version (`plugins-v0.1.0` → `0.1.0`) is stamped into `PackageContents.xml`
+`AppVersion`, both `.wxs` `Package/@Version`, the InDesign manifest `version`, and
+the MCPB manifest `version`.
+
+## Cut the first release
+
+1. Merge the integration and workflow changes. Hold the `/tools` download-button
+   commit until step 3 is done.
+2. From the commit that contains this workflow (and not the download buttons, if
+   they are not merged yet):
+
+   ```
+   git tag plugins-v0.1.0
+   git push origin plugins-v0.1.0
+   ```
+
+3. Confirm `gh release view plugins-v0.1.0` lists all 12 assets, and that each
+   `releases/latest/download/<name>` URL returns 200.
+4. Then merge the `/tools` download buttons.
+
+npm publishing is separate and manual, in this order, because the MCP server
+imports `validateChassis` which shipped in SDK 0.1.1:
+
+1. `@opendeviceio/sdk@0.1.1`
+2. `@opendeviceio/adapters@0.1.1`
+3. `@opendeviceio/mcp@0.1.0`
+
+Do not publish from CI.
+
+## What only a Windows machine can prove
+
+CI cannot launch AutoCAD, Visio or InDesign. After the release exists, smoke-test
+on Windows:
+
+- AutoCAD: install the bundle or MSI, restart, run `ODIOIMPORT`.
+- Visio: open a drawing, start **OpenDeviceIO Visio Importer**, enter a device id.
+- InDesign: double-click the `.ccx`, then Window > Plugins > OpenDeviceIO.

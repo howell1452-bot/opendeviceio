@@ -1,0 +1,700 @@
+{
+  "programs": [
+    {
+      "units": "mm",
+      "width": 87.63,
+      "height": 144,
+      "title": "Crestron DM-NVX-360",
+      "ops": [
+        {
+          "op": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 87.63,
+          "h": 144,
+          "stroke": true,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 131,
+          "x2": 87.63,
+          "y2": 131,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "text",
+          "x": 43.815,
+          "y": 139.2,
+          "h": 4,
+          "value": "Crestron DM-NVX-360",
+          "align": "center",
+          "valign": "middle",
+          "bold": true,
+          "maxWidth": 81.63,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 43.815,
+          "y": 134.4,
+          "h": 2.3,
+          "value": "PoE (802.3at) \u00b7 24 VDC \u00b7 20 W",
+          "align": "center",
+          "valign": "middle",
+          "maxWidth": 81.63,
+          "layer": "TEXT"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 126.5,
+          "x2": -7,
+          "y2": 126.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 126.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 126.5,
+          "label": "HDMI INPUT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 128.4,
+          "h": 2.6,
+          "value": "HDMI INPUT",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 24.7,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 124.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 24.7,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 126.5,
+          "x2": 94.63,
+          "y2": 126.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 126.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 126.5,
+          "label": "HDMI OUTPUT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 128.4,
+          "h": 2.6,
+          "value": "HDMI OUTPUT",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 124.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 117.5,
+          "x2": 94.63,
+          "y2": 117.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 117.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 117.5,
+          "label": "Ethernet 1"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 119.4,
+          "h": 2.6,
+          "value": "Ethernet 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 115.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 108.5,
+          "x2": 94.63,
+          "y2": 108.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 108.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 108.5,
+          "label": "Ethernet 2"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 110.4,
+          "h": 2.6,
+          "value": "Ethernet 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 106.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 99.5,
+          "x2": 94.63,
+          "y2": 99.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 99.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 99.5,
+          "label": "Ethernet 3"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 101.4,
+          "h": 2.6,
+          "value": "Ethernet 3",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 97.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 90.5,
+          "x2": 94.63,
+          "y2": 90.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 90.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 90.5,
+          "label": "Ethernet 4"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 92.4,
+          "h": 2.6,
+          "value": "Ethernet 4",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 88.6,
+          "h": 2,
+          "value": "SFP",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 81.5,
+          "x2": 94.63,
+          "y2": 81.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 81.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 81.5,
+          "label": "AUDIO I/O"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 83.4,
+          "h": 2.6,
+          "value": "AUDIO I/O",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 79.6,
+          "h": 2,
+          "value": "Euroblock 3.5mm",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 72.5,
+          "x2": 94.63,
+          "y2": 72.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 72.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 72.5,
+          "label": "AES67 Audio Network"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 74.4,
+          "h": 2.6,
+          "value": "AES67 Audio Network",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 70.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 63.5,
+          "x2": 94.63,
+          "y2": 63.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 63.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 63.5,
+          "label": "USB DEVICE"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 65.4,
+          "h": 2.6,
+          "value": "USB DEVICE",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 61.6,
+          "h": 2,
+          "value": "USB-C",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 54.5,
+          "x2": 94.63,
+          "y2": 54.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 54.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 54.5,
+          "label": "USB HOST"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 56.4,
+          "h": 2.6,
+          "value": "USB HOST",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 52.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 45.5,
+          "x2": 94.63,
+          "y2": 45.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 45.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 45.5,
+          "label": "USB HID"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 47.4,
+          "h": 2.6,
+          "value": "USB HID",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 43.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 36.5,
+          "x2": 94.63,
+          "y2": 36.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 36.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 36.5,
+          "label": "COM (RS-232)"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 38.4,
+          "h": 2.6,
+          "value": "COM (RS-232)",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 34.6,
+          "h": 2,
+          "value": "Euroblock 3.5mm",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 27.5,
+          "x2": 94.63,
+          "y2": 27.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 27.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 27.5,
+          "label": "IR 1\u20132"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 29.4,
+          "h": 2.6,
+          "value": "IR 1\u20132",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 25.6,
+          "h": 2,
+          "value": "Euroblock 3.5mm",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 18.5,
+          "x2": 94.63,
+          "y2": 18.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 18.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 18.5,
+          "label": "CEC (via HDMI)"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 20.4,
+          "h": 2.6,
+          "value": "CEC (via HDMI)",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 16.6,
+          "h": 2,
+          "value": "HDMI",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 87.63,
+          "y1": 9.5,
+          "x2": 94.63,
+          "y2": 9.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 94.63,
+          "y": 9.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 94.63,
+          "y": 9.5,
+          "label": "Chassis Ground"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 11.4,
+          "h": 2.6,
+          "value": "Chassis Ground",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 84.63,
+          "y": 7.6,
+          "h": 2,
+          "value": "Captive screw",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        }
+      ]
+    }
+  ],
+  "cables": [],
+  "warnings": [],
+  "fileBase": "crestron-dm-nvx-360"
+}

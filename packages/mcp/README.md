@@ -23,6 +23,10 @@ npm install
 npm --prefix packages/mcp run build
 ```
 
+`npx @opendeviceio/mcp` starts the server once the package is published.
+
+
+
 ## Configure in an MCP client
 
 Claude Desktop (`claude_desktop_config.json`) or any stdio MCP client:

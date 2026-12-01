@@ -37,7 +37,9 @@ $("place").addEventListener("click", async () => {
     const page = doc.layoutWindows.item(0).activePage;
     // Place the SVG; the placed graphic lands on the page (loaded into the cursor in
     // some versions). page.place returns the placed item(s).
-    const placed = page.place(file);
+    // InDesign's UXP DOM takes a UXP file entry; older builds want the native path.
+    let placed;
+    try { placed = page.place(file); } catch { placed = page.place(file.nativePath); }
     try {
       // Best-effort: position near the top-left margin if we got a graphic frame.
       const item = Array.isArray(placed) ? placed[0] : placed;

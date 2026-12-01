@@ -464,3 +464,45 @@ describe("EasySchematic adapter — bundle (kit) expansion", () => {
     }
   });
 });
+
+describe("EasySchematic adapter — category deviceType coverage", () => {
+  function deviceTypeFor(category: string, id = "acme/sample-1"): string {
+    const device = loadDevice("generic-dsp-8gpio.odio");
+    device.id = id;
+    device.device.category = category;
+    device.device.manufacturer = "Acme";
+    device.device.model = "Sample";
+    const result = EasySchematicAdapter.export(device);
+    const templates = JSON.parse(result.files[0].content) as EsDeviceTemplate[];
+    return templates[0].deviceType ?? "";
+  }
+
+  it.each([
+    ["av/encoder-decoder/network", "av-over-ip"],
+    ["control/touch-screen", "touch-screen"],
+    ["control/touchscreen", "touch-screen"],
+    ["control/keypad", "button-panel"],
+    ["control/processor", "control-processor"],
+    ["sensor/occupancy", "occupancy-sensor"],
+    ["audio/interface", "audio-interface"],
+    ["switcher/input-card", "expansion-card"],
+    ["switcher/output-card", "expansion-card"],
+    ["power/outlet-module", "power-distribution"],
+    ["conferencing/room-system", "codec"],
+    ["conferencing/uc-system", "codec"],
+    ["conferencing/system", "codec"],
+    ["camera/ptz", "ptz-camera"],
+    ["av/loudspeaker", "speaker"],
+    ["av/speaker", "speaker"],
+    ["av/subwoofer", "speaker"],
+    ["av/keypad", "button-panel"],
+    ["av/touch-screen", "touch-screen"],
+    ["av/touchscreen", "touch-screen"]
+  ])("%s -> %s", (category, deviceType) => {
+    expect(deviceTypeFor(category)).toBe(deviceType);
+  });
+
+  it("crestron/dm-nvx-360 (av/encoder-decoder/network) -> av-over-ip", () => {
+    expect(deviceTypeFor("av/encoder-decoder/network", "crestron/dm-nvx-360")).toBe("av-over-ip");
+  });
+});

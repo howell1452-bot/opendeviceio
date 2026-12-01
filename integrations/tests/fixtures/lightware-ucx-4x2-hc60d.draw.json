@@ -1,0 +1,2100 @@
+{
+  "programs": [
+    {
+      "units": "mm",
+      "width": 127,
+      "height": 177,
+      "title": "Lightware UCX-4x2-HC60D",
+      "identity": {
+        "manufacturer": "Lightware",
+        "model": "UCX-4x2-HC60D",
+        "odioId": "lightware/ucx-4x2-hc60d"
+      },
+      "fields": [
+        {
+          "tag": "MANUFACTURER",
+          "prompt": "Manufacturer",
+          "value": "Lightware",
+          "visible": true,
+          "preset": true,
+          "x": 2.5,
+          "y": 173.5,
+          "h": 3.2,
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "MODEL",
+          "prompt": "Model",
+          "value": "UCX-4x2-HC60D",
+          "visible": true,
+          "preset": true,
+          "x": 124.5,
+          "y": 173.5,
+          "h": 3.2,
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "SYSTEM_ID",
+          "prompt": "System ID",
+          "value": "",
+          "visible": true,
+          "preset": false,
+          "x": 63.5,
+          "y": 166.75,
+          "h": 2.8,
+          "align": "center",
+          "valign": "middle",
+          "maxWidth": 122,
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "LOCATION",
+          "prompt": "Location",
+          "value": "",
+          "visible": true,
+          "preset": false,
+          "x": 2.5,
+          "y": 3.25,
+          "h": 2.8,
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 40.666666666666664,
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "POWER",
+          "prompt": "Power",
+          "value": "24 VDC · 150 W max",
+          "visible": true,
+          "preset": false,
+          "x": 63.5,
+          "y": 3.25,
+          "h": 2.8,
+          "align": "center",
+          "valign": "middle",
+          "maxWidth": 40.666666666666664,
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "MOUNT_STYLE",
+          "prompt": "Mount Style",
+          "value": "",
+          "visible": true,
+          "preset": false,
+          "x": 124.5,
+          "y": 3.25,
+          "h": 2.8,
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 40.666666666666664,
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "NOTES",
+          "prompt": "Notes",
+          "value": "",
+          "visible": false,
+          "preset": false,
+          "x": 2.5,
+          "y": -4,
+          "h": 2.8,
+          "align": "left",
+          "valign": "baseline",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "tag": "ODIO_ID",
+          "prompt": "OpenDeviceIO ID",
+          "value": "lightware/ucx-4x2-hc60d",
+          "visible": false,
+          "preset": true,
+          "x": 2.5,
+          "y": -8,
+          "h": 2.8,
+          "align": "left",
+          "valign": "baseline",
+          "layer": "ODIO-ATTR"
+        }
+      ],
+      "pinView": "collapsed",
+      "ops": [
+        {
+          "op": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 127,
+          "h": 177,
+          "stroke": true,
+          "cornerRadius": 2.5,
+          "layer": "ODIO-BODY"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 170,
+          "x2": 127,
+          "y2": 170,
+          "layer": "ODIO-BODY"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 163.5,
+          "x2": 127,
+          "y2": 163.5,
+          "layer": "ODIO-BODY"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 6.5,
+          "x2": 127,
+          "y2": 6.5,
+          "layer": "ODIO-BODY"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 173.5,
+          "h": 3.2,
+          "value": "Lightware",
+          "align": "left",
+          "valign": "middle",
+          "bold": true,
+          "maxWidth": 57,
+          "tag": "MANUFACTURER",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 173.5,
+          "h": 3.2,
+          "value": "UCX-4x2-HC60D",
+          "align": "right",
+          "valign": "middle",
+          "bold": true,
+          "maxWidth": 57,
+          "tag": "MODEL",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "op": "text",
+          "x": 63.5,
+          "y": 166.75,
+          "h": 2.8,
+          "value": "",
+          "align": "center",
+          "valign": "middle",
+          "bold": false,
+          "maxWidth": 122,
+          "tag": "SYSTEM_ID",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 3.25,
+          "h": 2.8,
+          "value": "",
+          "align": "left",
+          "valign": "middle",
+          "bold": false,
+          "maxWidth": 40.666666666666664,
+          "tag": "LOCATION",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "op": "text",
+          "x": 63.5,
+          "y": 3.25,
+          "h": 2.8,
+          "value": "24 VDC · 150 W max",
+          "align": "center",
+          "valign": "middle",
+          "bold": false,
+          "maxWidth": 40.666666666666664,
+          "tag": "POWER",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 3.25,
+          "h": 2.8,
+          "value": "",
+          "align": "right",
+          "valign": "middle",
+          "bold": false,
+          "maxWidth": 40.666666666666664,
+          "tag": "MOUNT_STYLE",
+          "layer": "ODIO-ATTR"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 157,
+          "x2": -10,
+          "y2": 157,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 157,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 157,
+          "label": "HDMI IN 1"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 157,
+          "h": 2.4,
+          "value": "HDMI IN 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 158.5,
+          "h": 1.8,
+          "value": "HDMI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 149,
+          "x2": -10,
+          "y2": 149,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 149,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 149,
+          "label": "HDMI IN 2"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 149,
+          "h": 2.4,
+          "value": "HDMI IN 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 150.5,
+          "h": 1.8,
+          "value": "HDMI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 141,
+          "x2": -10,
+          "y2": 141,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 141,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 141,
+          "label": "OCS SENSOR"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 141,
+          "h": 2.4,
+          "value": "OCS SENSOR",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 142.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 133,
+          "x2": -10,
+          "y2": 133,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 133,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 133,
+          "label": "DC IN (24V)"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 133,
+          "h": 2.4,
+          "value": "DC IN (24V)",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 134.5,
+          "h": 1.8,
+          "value": "PHX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 157,
+          "x2": 137,
+          "y2": 157,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 157,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 157,
+          "label": "HDMI OUT 1"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 157,
+          "h": 2.4,
+          "value": "HDMI OUT 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 158.5,
+          "h": 1.8,
+          "value": "HDMI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 149,
+          "x2": 137,
+          "y2": 149,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 149,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 149,
+          "label": "HDMI OUT 2"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 149,
+          "h": 2.4,
+          "value": "HDMI OUT 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 150.5,
+          "h": 1.8,
+          "value": "HDMI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 141,
+          "x2": 137,
+          "y2": 141,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 141,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 141,
+          "label": "AUDIO OUT (L/R)"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 141,
+          "h": 2.4,
+          "value": "AUDIO OUT (L/R)",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 142.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 125,
+          "x2": -10,
+          "y2": 125,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 125,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 125,
+          "label": "USB-C IN 1"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 125,
+          "h": 2.4,
+          "value": "USB-C IN 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 126.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 128.60000000000002,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 117,
+          "x2": -10,
+          "y2": 117,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 117,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 117,
+          "label": "USB-C IN 2"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 117,
+          "h": 2.4,
+          "value": "USB-C IN 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 118.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 120.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 109,
+          "x2": -10,
+          "y2": 109,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 109,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 109,
+          "label": "Dante"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 109,
+          "h": 2.4,
+          "value": "Dante",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 110.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 112.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 101,
+          "x2": -10,
+          "y2": 101,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 101,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 101,
+          "label": "ETHERNET — Secure Control"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 101,
+          "h": 2.4,
+          "value": "ETHERNET — Secure Control",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 102.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 104.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 93,
+          "x2": -10,
+          "y2": 93,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 93,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 93,
+          "label": "ETHERNET — Utility AV"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 93,
+          "h": 2.4,
+          "value": "ETHERNET — Utility AV",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 94.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 96.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 85,
+          "x2": -10,
+          "y2": 85,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 85,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 85,
+          "label": "ETHERNET — Configurable"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 85,
+          "h": 2.4,
+          "value": "ETHERNET — Configurable",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 86.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 88.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 77,
+          "x2": -10,
+          "y2": 77,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 77,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 77,
+          "label": "RS-232 1"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 77,
+          "h": 2.4,
+          "value": "RS-232 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 78.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 80.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 69,
+          "x2": -10,
+          "y2": 69,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 69,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 69,
+          "label": "RS-232 2"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 69,
+          "h": 2.4,
+          "value": "RS-232 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 70.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 72.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 61,
+          "x2": -10,
+          "y2": 61,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 61,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 61,
+          "label": "GPIO"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 61,
+          "h": 2.4,
+          "value": "GPIO",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 62.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 64.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 53,
+          "x2": -10,
+          "y2": 53,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 53,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 53,
+          "label": "USB-C (peripherals) 1"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 53,
+          "h": 2.4,
+          "value": "USB-C (peripherals) 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 54.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 56.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 45,
+          "x2": -10,
+          "y2": 45,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 45,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 45,
+          "label": "USB-C (peripherals) 2"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 45,
+          "h": 2.4,
+          "value": "USB-C (peripherals) 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 46.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 48.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 37,
+          "x2": -10,
+          "y2": 37,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 37,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 37,
+          "label": "USB-A (peripherals) 1"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 37,
+          "h": 2.4,
+          "value": "USB-A (peripherals) 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 38.5,
+          "h": 1.8,
+          "value": "USBA",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 40.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 29,
+          "x2": -10,
+          "y2": 29,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 29,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 29,
+          "label": "USB-A (peripherals) 2"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 29,
+          "h": 2.4,
+          "value": "USB-A (peripherals) 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 30.5,
+          "h": 1.8,
+          "value": "USBA",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 32.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 21,
+          "x2": -10,
+          "y2": 21,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 21,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 21,
+          "label": "DEVICE PORT — Host USB-B"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 21,
+          "h": 2.4,
+          "value": "DEVICE PORT — Host USB-B",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 22.5,
+          "h": 1.8,
+          "value": "USBB",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 24.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 13,
+          "x2": -10,
+          "y2": 13,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": -10,
+          "y": 13,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": -10,
+          "y": 13,
+          "label": "SERVICE"
+        },
+        {
+          "op": "text",
+          "x": 2.5,
+          "y": 13,
+          "h": 2.4,
+          "value": "SERVICE",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 14.5,
+          "h": 1.8,
+          "value": "USBBMINI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": -5,
+          "y": 16.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 125,
+          "x2": 137,
+          "y2": 125,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 125,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 125,
+          "label": "USB-C IN 1"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 125,
+          "h": 2.4,
+          "value": "USB-C IN 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 126.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 128.60000000000002,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 117,
+          "x2": 137,
+          "y2": 117,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 117,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 117,
+          "label": "USB-C IN 2"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 117,
+          "h": 2.4,
+          "value": "USB-C IN 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 118.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 120.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 109,
+          "x2": 137,
+          "y2": 109,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 109,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 109,
+          "label": "Dante"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 109,
+          "h": 2.4,
+          "value": "Dante",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 110.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 112.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 101,
+          "x2": 137,
+          "y2": 101,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 101,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 101,
+          "label": "ETHERNET — Secure Control"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 101,
+          "h": 2.4,
+          "value": "ETHERNET — Secure Control",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 102.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 104.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 93,
+          "x2": 137,
+          "y2": 93,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 93,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 93,
+          "label": "ETHERNET — Utility AV"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 93,
+          "h": 2.4,
+          "value": "ETHERNET — Utility AV",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 94.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 96.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 85,
+          "x2": 137,
+          "y2": 85,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 85,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 85,
+          "label": "ETHERNET — Configurable"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 85,
+          "h": 2.4,
+          "value": "ETHERNET — Configurable",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 86.5,
+          "h": 1.8,
+          "value": "RJ45",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 88.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 77,
+          "x2": 137,
+          "y2": 77,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 77,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 77,
+          "label": "RS-232 1"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 77,
+          "h": 2.4,
+          "value": "RS-232 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 78.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 80.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 69,
+          "x2": 137,
+          "y2": 69,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 69,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 69,
+          "label": "RS-232 2"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 69,
+          "h": 2.4,
+          "value": "RS-232 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 70.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 72.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 61,
+          "x2": 137,
+          "y2": 61,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 61,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 61,
+          "label": "GPIO"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 61,
+          "h": 2.4,
+          "value": "GPIO",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 62.5,
+          "h": 1.8,
+          "value": "PHOENIX",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 64.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 53,
+          "x2": 137,
+          "y2": 53,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 53,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 53,
+          "label": "USB-C (peripherals) 1"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 53,
+          "h": 2.4,
+          "value": "USB-C (peripherals) 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 54.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 56.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 45,
+          "x2": 137,
+          "y2": 45,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 45,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 45,
+          "label": "USB-C (peripherals) 2"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 45,
+          "h": 2.4,
+          "value": "USB-C (peripherals) 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 46.5,
+          "h": 1.8,
+          "value": "USBC",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 48.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 37,
+          "x2": 137,
+          "y2": 37,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 37,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 37,
+          "label": "USB-A (peripherals) 1"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 37,
+          "h": 2.4,
+          "value": "USB-A (peripherals) 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 38.5,
+          "h": 1.8,
+          "value": "USBA",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 40.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 29,
+          "x2": 137,
+          "y2": 29,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 29,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 29,
+          "label": "USB-A (peripherals) 2"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 29,
+          "h": 2.4,
+          "value": "USB-A (peripherals) 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 30.5,
+          "h": 1.8,
+          "value": "USBA",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 32.599999999999994,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 21,
+          "x2": 137,
+          "y2": 21,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 21,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 21,
+          "label": "DEVICE PORT — Host USB-B"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 21,
+          "h": 2.4,
+          "value": "DEVICE PORT — Host USB-B",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 22.5,
+          "h": 1.8,
+          "value": "USBB",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 24.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "line",
+          "x1": 127,
+          "y1": 13,
+          "x2": 137,
+          "y2": 13,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "circle",
+          "x": 137,
+          "y": 13,
+          "r": 0.8,
+          "layer": "ODIO-PIN"
+        },
+        {
+          "op": "connection",
+          "x": 137,
+          "y": 13,
+          "label": "SERVICE"
+        },
+        {
+          "op": "text",
+          "x": 124.5,
+          "y": 13,
+          "h": 2.4,
+          "value": "SERVICE",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 57,
+          "layer": "ODIO-TEXT"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 14.5,
+          "h": 1.8,
+          "value": "USBBMINI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        },
+        {
+          "op": "text",
+          "x": 132,
+          "y": 16.6,
+          "h": 1.4,
+          "value": "BIDI",
+          "align": "center",
+          "valign": "baseline",
+          "layer": "ODIO-CONN-TYPE"
+        }
+      ]
+    }
+  ],
+  "hasExpandablePins": false,
+  "cables": [],
+  "warnings": [],
+  "fileBase": "lightware-ucx-4x2-hc60d"
+}

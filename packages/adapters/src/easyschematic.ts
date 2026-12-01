@@ -71,7 +71,22 @@ const VALID_DEVICE_TYPES: ReadonlySet<string> = new Set([
  * (substring) and against individual path segments, most-specific first.
  */
 const CATEGORY_DEVICE_TYPE: ReadonlyArray<readonly [string, string]> = [
-  // Order matters: earlier, more specific entries win.
+  // Order matters: earlier, more specific entries win. Slash paths are matched
+  // as substrings and must come before the single-segment fallbacks.
+  ["encoder-decoder/network", "av-over-ip"],
+  ["control/touch-screen", "touch-screen"],
+  ["control/touchscreen", "touch-screen"],
+  ["control/keypad", "button-panel"],
+  ["control/processor", "control-processor"],
+  ["sensor/occupancy", "occupancy-sensor"],
+  ["audio/interface", "audio-interface"],
+  ["switcher/input-card", "expansion-card"],
+  ["switcher/output-card", "expansion-card"],
+  ["power/outlet-module", "power-distribution"],
+  ["conferencing/room-system", "codec"],
+  ["conferencing/uc-system", "codec"],
+  ["conferencing/system", "codec"],
+  ["camera/ptz", "ptz-camera"],
   ["switcher/matrix", "switcher"],
   ["audio/dsp", "audio-dsp"],
   ["processor/dsp", "audio-dsp"],
@@ -85,6 +100,12 @@ const CATEGORY_DEVICE_TYPE: ReadonlyArray<readonly [string, string]> = [
   ["display/monitor", "display"],
   ["occupancy-sensor", "occupancy-sensor"],
   // Single-segment / generic fallbacks.
+  ["loudspeaker", "speaker"],
+  ["speaker", "speaker"],
+  ["subwoofer", "speaker"],
+  ["keypad", "button-panel"],
+  ["touch-screen", "touch-screen"],
+  ["touchscreen", "touch-screen"],
   ["switcher", "switcher"],
   ["matrix", "switcher"],
   ["dsp", "audio-dsp"],

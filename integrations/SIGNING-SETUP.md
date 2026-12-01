@@ -1,10 +1,13 @@
 # Signing setup — step by step
 
-This is the hands-on companion to [`RELEASING.md`](./RELEASING.md). It walks you
-through (A) getting a **first green build with no signing** to prove the plugins
-compile, then (B) standing up **Azure Trusted Signing** and wiring the six GitHub
-secrets, then (C) cutting the **signed** release, and (D) the **InDesign / Adobe
-Exchange** path (which is *not* Authenticode).
+Unsigned builds are the release we ship. This file is the hands-on companion to
+[`RELEASING.md`](./RELEASING.md) for when you later add Authenticode. It walks you
+through (A) a **green build with no signing**, then (B) **Azure Trusted Signing**
+and the six GitHub secrets, then (C) a **signed** tag, and (D) the **InDesign /
+Adobe Exchange** path (which is *not* Authenticode).
+
+Until those secrets exist, every sign step is skipped and the artifacts are
+unsigned. Windows and AutoCAD will warn; each `/tools` card says how to allow it.
 
 Everything the repo can do is already wired in `.github/workflows/release-plugins.yml`.
 The steps below are the parts only you can do (they need your Azure tenant, your
@@ -21,24 +24,27 @@ The sign steps auto-skip when no Azure secrets are present.
 1. Push the current branch so the workflow file is on GitHub.
 2. GitHub → **Actions** → **Release plugins** → **Run workflow** (this is the
    `workflow_dispatch` trigger). Leave the version as `0.1.0` → **Run**.
-3. Wait for the three jobs (`autocad`, `visio`, `indesign`) to go green. The
+3. Wait for `windows`, `indesign`, `mcpb`, `cli` and `npm` to go green. The
    `release` job is skipped on a manual run — that's expected (it only runs on a
    `plugins-v*` tag).
-4. Open the run and download the **artifacts** at the bottom:
-   - `autocad` → `OdioImport-autocad.zip` + `OdioImport-autocad.msi`
-   - `visio` → `OdioToVisio.zip` + `OdioToVisio.msi`
-   - `indesign` → `opendeviceio.ccx`
+4. Open the run and download the **artifacts**:
+   - `windows-plugins` → `OdioImport-autocad.zip`, `OdioImport-autocad.msi`,
+     `OdioToVisio.zip`, `OdioToVisio.msi`
+   - `indesign` → `opendeviceio-indesign.ccx`
+   - `mcpb` → `opendeviceio-mcp.mcpb`
+   - `odio-export` → the four `odio-export-*.zip` archives
+   - `npm-adapters` → `opendeviceio-adapters.tgz`
+
+   A tag run also attaches `SHA256SUMS.txt`. Names are versionless; the full list
+   is in [`RELEASING.md`](./RELEASING.md).
 
 **If a build is red**, it's almost always one of:
-- **NuGet version mismatch** — `AutoCAD.NET` `23.0.0` targets the AutoCAD 2019 API
-  (loads in 2018–2024). If you need a different release, change the `<Version>` in
-  [`autocad/OdioImport.csproj`](./autocad/OdioImport.csproj) per the table in its
-  README. Same idea for `Microsoft.Office.Interop.Visio` in
-  [`visio/OdioToVisio.csproj`](./visio/OdioToVisio.csproj).
-- **A compile error in the scaffold** — these add-ins were written but not compiled
-  in this repo. Fix what the log points at and push again. (COM cell names/units in
-  the Visio app and the `page.place(...)` call in InDesign are the usual suspects,
-  but those surface at *run* time, not build time.)
+- **NuGet / TFM mismatch** — AutoCAD is multi-targeted: net48 + `AutoCAD.NET` 23.0.0
+  (2019–2024), net8.0-windows + 25.0.1 (2025–2026), net10.0-windows + 26.0.0 (2027).
+  See the table in [`autocad/README.md`](./autocad/README.md). Visio uses
+  `Visio2013.PrimaryInteropAssembly` 1.0.0.4, with the interop types embedded.
+- **WiX** — CI pins `wix` 5.0.2 and `WixToolset.UI.wixext/5.0.2`, and passes
+  `-bindpath` (not `-d`). XML comments in the `.wxs` files must not contain `--`.
 
 Only once this is green is it worth setting up signing.
 
@@ -130,9 +136,11 @@ git push origin plugins-v0.1.0
 ```
 
 The push triggers the workflow on the tag: it builds, **signs** the AutoCAD
-`.dll`/`.bundle`/`.msi` and the Visio `.exe`/`.dll`/`.msi`, packages the InDesign
-`.ccx`, and the `release` job publishes them all to a **GitHub Release**
-(`plugins-v0.1.0`) with auto-generated notes.
+DLLs and MSI and the Visio exe/dll/MSI when the secrets are set, packages the
+InDesign `.ccx`, the MCPB, the four `odio-export` zips and the adapters tarball,
+and the `release` job publishes all 12 assets (including `SHA256SUMS.txt`) to a
+**GitHub Release** (`plugins-v0.1.0`) with auto-generated notes. Asset names have
+no version in them. Keep this the only non-prerelease release, or `latest` moves.
 
 Verify a signature locally (PowerShell):
 
@@ -141,8 +149,8 @@ Get-AuthenticodeSignature .\OdioImport.dll | Format-List Status, SignerCertifica
 # Status should be 'Valid' and the cert subject should be your validated identity.
 ```
 
-The website `/tools` page already points users to the Releases page for the
-downloads.
+`/tools` links each versionless asset at `releases/latest/download/<name>`. That
+page change must not go live before this Release exists, or the buttons 404.
 
 ---
 
@@ -150,9 +158,10 @@ downloads.
 
 UXP plugins aren't Authenticode-signed; Adobe signs on its side.
 
-- **Quick path (now):** ship the `opendeviceio.ccx` from the GitHub Release. Users
-  double-click it and the Creative Cloud desktop app installs it. (Self-distributed
-  `.ccx` may warn that it's from outside the Marketplace.)
+- **Quick path (now):** ship `opendeviceio-indesign.ccx` from the GitHub Release.
+  Users double-click it and the Creative Cloud desktop app installs it.
+  (Self-distributed `.ccx` warns that it's from outside the Marketplace; the
+  install steps say to accept that.)
 - **Trusted one-click (recommended):** submit the plugin to **Adobe Exchange**
   (free developer account at <https://developer.adobe.com/console>, then the Exchange
   producer portal). Adobe reviews and **signs** it; users install from the
@@ -166,6 +175,9 @@ UXP plugins aren't Authenticode-signed; Adobe signs on its side.
 2. Create the Azure Trusted Signing account + identity validation + profile (§B1).
 3. Create the CI service principal and grant the signer role (§B2).
 4. Add the six GitHub secrets (§B3).
-5. `git tag plugins-v0.1.0 && git push origin plugins-v0.1.0` for the signed release (§C).
-6. Install + smoke-test each artifact in real AutoCAD / Visio / InDesign.
-7. (InDesign) submit the `.ccx` to Adobe Exchange for trusted install (§D).
+5. `git tag plugins-v0.1.0 && git push origin plugins-v0.1.0` (§C). Signing runs
+   only if the six secrets are set; otherwise the same tag ships unsigned.
+6. Confirm the Release lists all 12 assets before the `/tools` download buttons
+   are merged. Then smoke-test on a Windows PC: `ODIOIMPORT` in AutoCAD, the Visio
+   importer with a drawing open, and the InDesign panel. CI cannot run those apps.
+7. (Optional, later) submit the `.ccx` to Adobe Exchange for a Marketplace install (§D).

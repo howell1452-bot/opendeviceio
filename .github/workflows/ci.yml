@@ -126,6 +126,88 @@ jobs:
           psql -v ON_ERROR_STOP=1 -q -X -f apps/web/e2e/seed.sql
           node scripts/check-id-prefixes.mjs --db
 
+  integrations:
+    name: Design-tool integrations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Plugin version stamp matches every manifest
+        run: node scripts/stamp-plugin-version.test.mjs
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build AutoCAD add-in (net48, net8, net10)
+        run: dotnet build integrations/autocad/OdioImport.csproj -c Release
+
+      - name: AutoCAD output is the bundle payload, not the AutoCAD runtime
+        run: |
+          set -euo pipefail
+          root=integrations/autocad/bin/Release
+          for tfm in net48 net8.0-windows net10.0-windows; do
+            test -f "$root/$tfm/OdioImport.dll"
+            test -f "$root/$tfm/Newtonsoft.Json.dll"
+          done
+          test -f "$root/net8.0-windows/OdioImport.deps.json"
+          test -f "$root/net10.0-windows/OdioImport.deps.json"
+          if find integrations/autocad/bin \( -iname 'acdbmgd.dll' -o -iname 'accoremgd.dll' -o -iname 'acmgd.dll' \) | grep -q .; then
+            echo "AutoCAD reference assemblies were copied into bin/"
+            find integrations/autocad/bin \( -iname 'acdbmgd.dll' -o -iname 'accoremgd.dll' -o -iname 'acmgd.dll' \)
+            exit 1
+          fi
+
+      - name: Build Visio importer
+        run: dotnet build integrations/visio/OdioToVisio.csproj -c Release
+
+      - name: Visio output embeds the interop assembly
+        run: |
+          set -euo pipefail
+          test -f integrations/visio/bin/Release/net48/OdioToVisio.exe
+          test -f integrations/visio/bin/Release/net48/OdioToVisio.exe.config
+          test -f integrations/visio/bin/Release/net48/Newtonsoft.Json.dll
+          if find integrations/visio/bin -iname 'Microsoft.Office.Interop.Visio.dll' | grep -q .; then
+            echo "Visio PIA was copied next to OdioToVisio.exe"
+            exit 1
+          fi
+
+      - name: DrawProgram fixture tests
+        run: dotnet test integrations/tests/DrawProgram.Tests/DrawProgram.Tests.csproj -c Release
+
+      - name: Lint WiX, PackageContents and the InDesign manifest
+        run: |
+          set -euo pipefail
+          if ! command -v xmllint >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y libxml2-utils
+          fi
+          xmllint --noout \
+            integrations/autocad/installer/OdioImport.wxs \
+            integrations/visio/installer/OdioToVisio.wxs \
+            integrations/autocad/PackageContents.xml
+          node -e "JSON.parse(require('fs').readFileSync('integrations/indesign/manifest.json','utf8'))"
+
+      - name: Validate the MCPB manifest
+        run: npx --yes @anthropic-ai/mcpb validate packages/mcp/mcpb/manifest.json
+
+      - name: actionlint
+        run: |
+          set -euo pipefail
+          version=1.7.7
+          curl -sSfL -o actionlint.tar.gz "https://github.com/rhysd/actionlint/releases/download/v${version}/actionlint_${version}_linux_amd64.tar.gz"
+          tar -xzf actionlint.tar.gz actionlint
+          ./actionlint -color
+
   e2e:
     name: End-to-end (Playwright, local Supabase)
     runs-on: ubuntu-latest

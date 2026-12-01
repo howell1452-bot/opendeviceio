@@ -5,20 +5,21 @@ Draws an ODIO device's schematic block onto the active Visio page by fetching it
 the Visio COM API — **no `.vssx` stencil files** (which proved unreliable to render).
 Same draw-instruction contract as the AutoCAD add-in; layout is computed server-side.
 
-> Status: developer preview. Builds against the Visio interop assembly but is not
-> compiled/tested in this repo. Visio COM cell names/units are the likely tweak points.
+The tool runs **alongside** Visio. It is not a ribbon button. CI builds the net48
+project on every pull request. Downloads are unsigned until signing secrets are set.
 
 ## Install (end users)
 
-Download **`OdioToVisio.msi`** from the GitHub Release and run it — it installs the tool
-per-user and adds a Start-menu shortcut (**OpenDeviceIO Visio Importer**). With a Visio
-document open, launch it, enter a device id when prompted, and the block is drawn on the
+Download **`OdioToVisio.msi`** or **`OdioToVisio.zip`** from the GitHub Release
+(versionless names; see [`../RELEASING.md`](../RELEASING.md)).
+
+The MSI installs the tool per-user and adds a Start-menu shortcut (**OpenDeviceIO
+Visio Importer**). The zip is an `OdioToVisio\` folder with `OdioToVisio.exe`,
+`OdioToVisio.exe.config`, `Newtonsoft.Json.dll` and `LICENSE.txt`. With a Visio
+drawing open, start the importer, enter a device id, and the block is drawn on the
 active page.
 
-> An **in-ribbon VSTO/COM add-in** (a button inside Visio) is the polished UX, but it
-> requires the Office/VSTO developer toolchain to build — not buildable from plain CI.
-> The installable tool above is the shippable form today; the ribbon add-in is tracked in
-> [`../RELEASING.md`](../RELEASING.md).
+Windows SmartScreen: More info > Run anyway. These builds are unsigned.
 
 ## Build
 
@@ -26,9 +27,12 @@ active page.
 dotnet build OdioToVisio.csproj -c Release
 ```
 
-The Visio interop assembly comes from the `Microsoft.Office.Interop.Visio` NuGet, so it
-builds without Visio installed. Visio is required at run time. (CI also packages an MSI;
-see `installer/OdioToVisio.wxs`.)
+The Visio interop types come from the **`Visio2013.PrimaryInteropAssembly`** NuGet
+(author Microsoft, version 1.0.0.4) and are embedded, so
+`Microsoft.Office.Interop.Visio.dll` is not copied next to the exe. The output is
+`OdioToVisio.exe`, `OdioToVisio.exe.config` and `Newtonsoft.Json.dll`. Visio is
+required only at run time. (CI also packages an MSI; see `installer/OdioToVisio.wxs`.
+WiX is pinned to 5.0.2.)
 
 ## Use (from a build)
 
@@ -47,7 +51,7 @@ Point at another deployment with `ODIO_API_BASE` (default `https://opendeviceio.
 ## How it works
 
 `GET {ODIO_API_BASE}/api/v1/devices/{id}?format=draw` → `DocumentPrograms`
-(`programs[]` of `{ width, height, title, ops[] }`). Each op (`rect | line | circle |
+(`programs[]` of `{ width, height, title, ops[] }`). The id is escaped per path
+segment so the slash between brand and model stays. Each op (`rect | line | circle |
 text | connection`, mm / origin bottom-left / Y up) maps to a Visio
-`DrawRectangle`/`DrawLine`/`DrawOval`/text shape. Roadmap: group each block's shapes and
-add real Visio connection points to the body so wires snap to terminals.
+`DrawRectangle`/`DrawLine`/`DrawOval`/text shape.

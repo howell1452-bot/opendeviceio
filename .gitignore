@@ -25,6 +25,9 @@ Thumbs.db
 # Build output
 coverage/
 out/
+bin/
+obj/
+*.mcpb
 
 # Local scratch / experiments (not part of the repo)
 _scratch/

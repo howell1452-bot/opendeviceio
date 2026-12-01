@@ -2,16 +2,19 @@
 <!--
   WiX v5 installer for the OpenDeviceIO AutoCAD add-in. Installs the auto-loading
   .bundle into the per-user ApplicationPlugins folder, so AutoCAD registers the
-  ODIOIMPORT command on next launch. Build in CI (or VS) with the WiX dotnet tool:
+  ODIOIMPORT command on next launch. Build in CI (or locally) with the WiX dotnet tool:
 
-    dotnet tool install --global wix
+    dotnet tool install -g wix
     wix extension add -g WixToolset.UI.wixext
     wix build installer/OdioImport.wxs ^
-      -d BinDir=bin/Release/net48 -d MetaDir=. ^
+      -bindpath BinDir=bin/Release -bindpath MetaDir=. ^
       -ext WixToolset.UI.wixext -o OdioImport-autocad.msi
 
-  ($BinDir = build output with OdioImport.dll + Newtonsoft.Json.dll; $MetaDir holds
-  PackageContents.xml.) Not built/tested in this repo — see integrations/RELEASING.md.
+  (BinDir = build output with net48, net8.0-windows and net10.0-windows folders;
+  MetaDir holds PackageContents.xml.) CI pins WiX 5.0.2. See integrations/RELEASING.md.
+
+  Per-user files use an HKCU registry KeyPath plus RemoveFolder so light's
+  ICE38/ICE64 checks pass.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
@@ -25,7 +28,7 @@
     <MediaTemplate EmbedCab="yes" />
 
     <ui:WixUI Id="WixUI_Minimal" />
-    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <WixVariable Id="WixUILicenseRtf" Value="installer\License.rtf" />
 
     <Feature Id="Main" Title="OpenDeviceIO AutoCAD Import" Level="1">
       <ComponentGroupRef Id="BundleFiles" />
@@ -38,21 +41,59 @@
       <Directory Id="AutodeskDir" Name="Autodesk">
         <Directory Id="AppPluginsDir" Name="ApplicationPlugins">
           <Directory Id="BundleDir" Name="OdioImport.bundle">
-            <Directory Id="ContentsDir" Name="Contents" />
+            <Directory Id="ContentsDir" Name="Contents">
+              <Directory Id="Net48Dir" Name="net48" />
+              <Directory Id="Net8Dir" Name="net8" />
+              <Directory Id="Net10Dir" Name="net10" />
+            </Directory>
           </Directory>
         </Directory>
       </Directory>
     </StandardDirectory>
 
     <ComponentGroup Id="BundleFiles">
-      <Component Directory="BundleDir" Guid="*">
-        <File Source="!(bindpath.MetaDir)\PackageContents.xml" />
+      <Component Id="CmpManifest" Directory="BundleDir" Guid="393c8cc9-a047-4b99-a61d-bf098dd4b63a">
+        <File Id="PackageContents" Source="!(bindpath.MetaDir)\PackageContents.xml" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD" Name="manifest" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveBundleDir" On="uninstall" />
+        <RemoveFolder Id="RemoveContentsDir" Directory="ContentsDir" On="uninstall" />
+        <RemoveFolder Id="RemoveAppPluginsDir" Directory="AppPluginsDir" On="uninstall" />
+        <RemoveFolder Id="RemoveAutodeskDir" Directory="AutodeskDir" On="uninstall" />
       </Component>
-      <Component Directory="ContentsDir" Guid="*">
-        <File Source="!(bindpath.BinDir)\OdioImport.dll" />
+      <Component Id="CmpDll48" Directory="Net48Dir" Guid="1791a726-8b22-4141-8741-ce8bdbaa16dd">
+        <File Id="Dll48" Source="!(bindpath.BinDir)\net48\OdioImport.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net48" Name="dll" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveNet48Dir" On="uninstall" />
       </Component>
-      <Component Directory="ContentsDir" Guid="*">
-        <File Source="!(bindpath.BinDir)\Newtonsoft.Json.dll" />
+      <Component Id="CmpJson48" Directory="Net48Dir" Guid="28be4876-1bb5-4747-ab22-6e3742a035ab">
+        <File Id="Json48" Source="!(bindpath.BinDir)\net48\Newtonsoft.Json.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net48" Name="json" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpDll8" Directory="Net8Dir" Guid="9d68d289-7406-4506-b505-41951647c000">
+        <File Id="Dll8" Source="!(bindpath.BinDir)\net8.0-windows\OdioImport.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net8" Name="dll" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveNet8Dir" On="uninstall" />
+      </Component>
+      <Component Id="CmpJson8" Directory="Net8Dir" Guid="6723d620-a5aa-4212-b050-eb53c0f08db8">
+        <File Id="Json8" Source="!(bindpath.BinDir)\net8.0-windows\Newtonsoft.Json.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net8" Name="json" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpDeps8" Directory="Net8Dir" Guid="14cf6dd7-8284-411f-ad8b-f5527c955a48">
+        <File Id="Deps8" Source="!(bindpath.BinDir)\net8.0-windows\OdioImport.deps.json" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net8" Name="deps" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpDll10" Directory="Net10Dir" Guid="48101c3c-a137-4931-9c3e-69f1fec5cdca">
+        <File Id="Dll10" Source="!(bindpath.BinDir)\net10.0-windows\OdioImport.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net10" Name="dll" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveNet10Dir" On="uninstall" />
+      </Component>
+      <Component Id="CmpJson10" Directory="Net10Dir" Guid="28207133-3c39-425d-9ebe-3e8dfb9a4049">
+        <File Id="Json10" Source="!(bindpath.BinDir)\net10.0-windows\Newtonsoft.Json.dll" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net10" Name="json" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpDeps10" Directory="Net10Dir" Guid="8c60a069-d0fc-484c-9342-748e5647bf6a">
+        <File Id="Deps10" Source="!(bindpath.BinDir)\net10.0-windows\OdioImport.deps.json" KeyPath="no" />
+        <RegistryValue Root="HKCU" Key="Software\OpenDeviceIO\AutoCAD\net10" Name="deps" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </ComponentGroup>
   </Fragment>

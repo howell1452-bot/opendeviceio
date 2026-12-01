@@ -1,0 +1,1431 @@
+{
+  "programs": [
+    {
+      "units": "mm",
+      "width": 107.39,
+      "height": 234,
+      "title": "QSC Core 110f",
+      "ops": [
+        {
+          "op": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 107.39,
+          "h": 234,
+          "stroke": true,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 221,
+          "x2": 107.39,
+          "y2": 221,
+          "layer": "DEVICE"
+        },
+        {
+          "op": "text",
+          "x": 53.695,
+          "y": 229.2,
+          "h": 4,
+          "value": "QSC Core 110f",
+          "align": "center",
+          "valign": "middle",
+          "bold": true,
+          "maxWidth": 101.39,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 53.695,
+          "y": 224.4,
+          "h": 2.3,
+          "value": "100-240V VAC 50/60 Hz \u00b7 12 VDC \u00b7 120 W max",
+          "align": "center",
+          "valign": "middle",
+          "maxWidth": 101.39,
+          "layer": "TEXT"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 216.5,
+          "x2": -7,
+          "y2": 216.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 216.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 216.5,
+          "label": "ANALOG INPUT 1-8 1"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 218.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 1",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 214.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 207.5,
+          "x2": -7,
+          "y2": 207.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 207.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 207.5,
+          "label": "ANALOG INPUT 1-8 2"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 209.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 2",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 205.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 198.5,
+          "x2": -7,
+          "y2": 198.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 198.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 198.5,
+          "label": "ANALOG INPUT 1-8 3"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 200.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 3",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 196.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 189.5,
+          "x2": -7,
+          "y2": 189.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 189.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 189.5,
+          "label": "ANALOG INPUT 1-8 4"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 191.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 4",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 187.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 180.5,
+          "x2": -7,
+          "y2": 180.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 180.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 180.5,
+          "label": "ANALOG INPUT 1-8 5"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 182.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 5",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 178.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 171.5,
+          "x2": -7,
+          "y2": 171.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 171.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 171.5,
+          "label": "ANALOG INPUT 1-8 6"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 173.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 6",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 169.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 162.5,
+          "x2": -7,
+          "y2": 162.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 162.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 162.5,
+          "label": "ANALOG INPUT 1-8 7"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 164.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 7",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 160.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 153.5,
+          "x2": -7,
+          "y2": 153.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": -7,
+          "y": 153.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": -7,
+          "y": 153.5,
+          "label": "ANALOG INPUT 1-8 8"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 155.4,
+          "h": 2.6,
+          "value": "ANALOG INPUT 1-8 8",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 3,
+          "y": 151.6,
+          "h": 2,
+          "value": "XLR 3 F",
+          "align": "left",
+          "valign": "middle",
+          "maxWidth": 44.46,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 216.5,
+          "x2": 114.39,
+          "y2": 216.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 216.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 216.5,
+          "label": "ANALOG OUTPUT 1-8 1"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 218.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 214.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 207.5,
+          "x2": 114.39,
+          "y2": 207.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 207.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 207.5,
+          "label": "ANALOG OUTPUT 1-8 2"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 209.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 205.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 198.5,
+          "x2": 114.39,
+          "y2": 198.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 198.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 198.5,
+          "label": "ANALOG OUTPUT 1-8 3"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 200.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 3",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 196.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 189.5,
+          "x2": 114.39,
+          "y2": 189.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 189.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 189.5,
+          "label": "ANALOG OUTPUT 1-8 4"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 191.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 4",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 187.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 180.5,
+          "x2": 114.39,
+          "y2": 180.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 180.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 180.5,
+          "label": "ANALOG OUTPUT 1-8 5"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 182.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 5",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 178.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 171.5,
+          "x2": 114.39,
+          "y2": 171.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 171.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 171.5,
+          "label": "ANALOG OUTPUT 1-8 6"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 173.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 6",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 169.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 162.5,
+          "x2": 114.39,
+          "y2": 162.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 162.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 162.5,
+          "label": "ANALOG OUTPUT 1-8 7"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 164.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 7",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 160.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 153.5,
+          "x2": 114.39,
+          "y2": 153.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 153.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 153.5,
+          "label": "ANALOG OUTPUT 1-8 8"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 155.4,
+          "h": 2.6,
+          "value": "ANALOG OUTPUT 1-8 8",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 151.6,
+          "h": 2,
+          "value": "XLR 3 M",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 144.5,
+          "x2": 114.39,
+          "y2": 144.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 144.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 144.5,
+          "label": "FLEX CHANNELS 1-8 1"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 146.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 142.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 135.5,
+          "x2": 114.39,
+          "y2": 135.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 135.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 135.5,
+          "label": "FLEX CHANNELS 1-8 2"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 137.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 133.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 126.5,
+          "x2": 114.39,
+          "y2": 126.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 126.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 126.5,
+          "label": "FLEX CHANNELS 1-8 3"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 128.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 3",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 124.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 117.5,
+          "x2": 114.39,
+          "y2": 117.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 117.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 117.5,
+          "label": "FLEX CHANNELS 1-8 4"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 119.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 4",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 115.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 108.5,
+          "x2": 114.39,
+          "y2": 108.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 108.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 108.5,
+          "label": "FLEX CHANNELS 1-8 5"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 110.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 5",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 106.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 99.5,
+          "x2": 114.39,
+          "y2": 99.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 99.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 99.5,
+          "label": "FLEX CHANNELS 1-8 6"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 101.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 6",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 97.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 90.5,
+          "x2": 114.39,
+          "y2": 90.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 90.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 90.5,
+          "label": "FLEX CHANNELS 1-8 7"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 92.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 7",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 88.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 81.5,
+          "x2": 114.39,
+          "y2": 81.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 81.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 81.5,
+          "label": "FLEX CHANNELS 1-8 8"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 83.4,
+          "h": 2.6,
+          "value": "FLEX CHANNELS 1-8 8",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 79.6,
+          "h": 2,
+          "value": "XLR Combo",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 72.5,
+          "x2": 114.39,
+          "y2": 72.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 72.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 72.5,
+          "label": "ETHERNET 1"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 74.4,
+          "h": 2.6,
+          "value": "ETHERNET 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 70.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 63.5,
+          "x2": 114.39,
+          "y2": 63.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 63.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 63.5,
+          "label": "ETHERNET 2"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 65.4,
+          "h": 2.6,
+          "value": "ETHERNET 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 61.6,
+          "h": 2,
+          "value": "RJ45",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 54.5,
+          "x2": 114.39,
+          "y2": 54.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 54.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 54.5,
+          "label": "USB DEVICE"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 56.4,
+          "h": 2.6,
+          "value": "USB DEVICE",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 52.6,
+          "h": 2,
+          "value": "USB-B",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 45.5,
+          "x2": 114.39,
+          "y2": 45.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 45.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 45.5,
+          "label": "USB HOST 1-4 1"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 47.4,
+          "h": 2.6,
+          "value": "USB HOST 1-4 1",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 43.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 36.5,
+          "x2": 114.39,
+          "y2": 36.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 36.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 36.5,
+          "label": "USB HOST 1-4 2"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 38.4,
+          "h": 2.6,
+          "value": "USB HOST 1-4 2",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 34.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 27.5,
+          "x2": 114.39,
+          "y2": 27.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 27.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 27.5,
+          "label": "USB HOST 1-4 3"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 29.4,
+          "h": 2.6,
+          "value": "USB HOST 1-4 3",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 25.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 18.5,
+          "x2": 114.39,
+          "y2": 18.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 18.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 18.5,
+          "label": "USB HOST 1-4 4"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 20.4,
+          "h": 2.6,
+          "value": "USB HOST 1-4 4",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 16.6,
+          "h": 2,
+          "value": "USB-A",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        },
+        {
+          "op": "line",
+          "x1": 107.39,
+          "y1": 9.5,
+          "x2": 114.39,
+          "y2": 9.5,
+          "layer": "PORTS"
+        },
+        {
+          "op": "circle",
+          "x": 114.39,
+          "y": 9.5,
+          "r": 1,
+          "layer": "PORTS"
+        },
+        {
+          "op": "connection",
+          "x": 114.39,
+          "y": 9.5,
+          "label": "POTS TELEPHONE"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 11.4,
+          "h": 2.6,
+          "value": "POTS TELEPHONE",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "TEXT"
+        },
+        {
+          "op": "text",
+          "x": 104.39,
+          "y": 7.6,
+          "h": 2,
+          "value": "RJ11",
+          "align": "right",
+          "valign": "middle",
+          "maxWidth": 46.93,
+          "layer": "PORTS"
+        }
+      ]
+    }
+  ],
+  "cables": [],
+  "warnings": [],
+  "fileBase": "qsc-core-110f"
+}
